@@ -1,6 +1,6 @@
 [
   {
-    "remarks": "🇩🇪 Germany #851719 LN Fast ⚡",
+    "remarks": "🇩🇪 Germany #252055 LN Fast ⚡",
     "log": {
       "loglevel": "warning"
     },
@@ -40,7 +40,47 @@
     ]
   },
   {
-    "remarks": "🇩🇪 Germany #805503 LN Fast ⚡",
+    "remarks": "🇩🇪 Germany #361540 LN Fast ⚡",
+    "log": {
+      "loglevel": "warning"
+    },
+    "dns": {
+      "servers": [
+        "8.8.8.8",
+        "1.1.1.1"
+      ]
+    },
+    "inbounds": [
+      {
+        "tag": "socks-in",
+        "listen": "127.0.0.1",
+        "port": 10808,
+        "protocol": "socks",
+        "settings": {
+          "auth": "noauth",
+          "udp": true
+        }
+      }
+    ],
+    "outbounds": [
+      {
+        "tag": "proxy",
+        "protocol": "shadowsocks",
+        "settings": {
+          "servers": [
+            {
+              "address": "16.60.164.187",
+              "port": 443,
+              "method": "2022-blake3-chacha20-poly1305",
+              "password": "Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4="
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "remarks": "🇩🇪 Germany #794238 LN Fast ⚡",
     "log": {
       "loglevel": "warning"
     },
@@ -95,46 +135,6 @@
     ]
   },
   {
-    "remarks": "🇩🇪 Germany #396430 LN Fast ⚡",
-    "log": {
-      "loglevel": "warning"
-    },
-    "dns": {
-      "servers": [
-        "8.8.8.8",
-        "1.1.1.1"
-      ]
-    },
-    "inbounds": [
-      {
-        "tag": "socks-in",
-        "listen": "127.0.0.1",
-        "port": 10808,
-        "protocol": "socks",
-        "settings": {
-          "auth": "noauth",
-          "udp": true
-        }
-      }
-    ],
-    "outbounds": [
-      {
-        "tag": "proxy",
-        "protocol": "shadowsocks",
-        "settings": {
-          "servers": [
-            {
-              "address": "16.60.164.187",
-              "port": 443,
-              "method": "2022-blake3-chacha20-poly1305",
-              "password": "Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4="
-            }
-          ]
-        }
-      }
-    ]
-  },
-  {
     "dns": {
       "disableCache": false,
       "hosts": {
@@ -358,367 +358,7 @@
     "log": {
       "loglevel": "warning"
     },
-    "remarks": "🇳🇱 Netherlands #93135 KD Fast ⚡️",
-    "policy": {
-      "levels": {
-        "8": {
-          "connIdle": 300,
-          "downlinkOnly": 1,
-          "handshake": 4,
-          "uplinkOnly": 1
-        }
-      }
-    },
-    "routing": {
-      "domainStrategy": "IPIfNonMatch",
-      "balancers": [
-        {
-          "tag": "proxy-balancer",
-          "selector": [
-            "proxy-"
-          ],
-          "strategy": {
-            "type": "leastLoad",
-            "settings": {
-              "expected": 2,
-              "maxRTT": "8s",
-              "tolerance": 0.5
-            }
-          },
-          "fallbackTag": "proxy-1"
-        }
-      ],
-      "rules": [
-        {
-          "type": "field",
-          "network": "udp",
-          "port": "443",
-          "outboundTag": "block"
-        },
-        {
-          "type": "field",
-          "ip": [
-            "geoip:private"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "domain": [
-            "geosite:private"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "domain": [
-            "geosite:category-ads-all"
-          ],
-          "outboundTag": "block"
-        },
-        {
-          "type": "field",
-          "domain": [
-            "geosite:category-ir",
-            "domain:ir"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "ip": [
-            "geoip:ir"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "domain": [
-            "geosite:category-ru"
-          ],
-          "balancerTag": "proxy-balancer"
-        },
-        {
-          "type": "field",
-          "ip": [
-            "geoip:ru"
-          ],
-          "balancerTag": "proxy-balancer"
-        },
-        {
-          "type": "field",
-          "domain": [
-            "geosite:cn"
-          ],
-          "balancerTag": "proxy-balancer"
-        },
-        {
-          "type": "field",
-          "ip": [
-            "geoip:cn"
-          ],
-          "balancerTag": "proxy-balancer"
-        },
-        {
-          "type": "field",
-          "inboundTag": [
-            "domestic-dns_0_0",
-            "domestic-dns_2_0"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "inboundTag": [
-            "dns-module"
-          ],
-          "balancerTag": "proxy-balancer"
-        },
-        {
-          "type": "field",
-          "network": "tcp,udp",
-          "balancerTag": "proxy-balancer"
-        }
-      ]
-    },
-    "burstObservatory": {
-      "subjectSelector": [
-        "proxy-"
-      ],
-      "pingConfig": {
-        "destination": "https://connectivitycheck.gstatic.com/generate_204",
-        "interval": "30s",
-        "sampling": 3,
-        "timeout": "8s",
-        "httpMethod": "HEAD"
-      }
-    }
-  },
-  {
-    "dns": {
-      "disableCache": false,
-      "hosts": {
-        "domain:googleapis.cn": "googleapis.com",
-        "dns.alidns.com": [
-          "223.5.5.5",
-          "223.6.6.6",
-          "2400:3200::1",
-          "2400:3200:baba::1"
-        ],
-        "dns.cloudflare.com": [
-          "162.159.61.8",
-          "172.64.41.8",
-          "2a06:98c1:52::8",
-          "2803:f800:53::8"
-        ],
-        "cloudflare-dns.com": [
-          "104.16.248.249",
-          "104.16.249.249",
-          "2606:4700::6810:f8f9",
-          "2606:4700::6810:f9f9"
-        ],
-        "dns.google": [
-          "8.8.8.8",
-          "8.8.4.4",
-          "2001:4860:4860::8888",
-          "2001:4860:4860::8844"
-        ],
-        "dns.quad9.net": [
-          "9.9.9.9",
-          "149.112.112.112",
-          "2620:fe::fe",
-          "2620:fe::9"
-        ],
-        "one.one.one.one": [
-          "1.1.1.1",
-          "1.0.0.1",
-          "2606:4700:4700::1111",
-          "2606:4700:4700::1001"
-        ],
-        "downloadly.ir": "89.144.6.21",
-        "afranet.com": "89.144.38.129",
-        "radioiran.ir": "157.254.232.100",
-        "mobinnet.ir": "89.144.38.109",
-        "soft98.ir": "5.230.231.66",
-        "sinabank.ir": "89.144.11.2",
-        "snapp.market": "89.144.38.137"
-      },
-      "queryStrategy": "UseIPv4",
-      "servers": [
-        {
-          "address": "https://cloudflare-dns.com/dns-query"
-        },
-        {
-          "address": "https://dns.google/dns-query"
-        },
-        {
-          "address": "https://dns.quad9.net/dns-query"
-        }
-      ],
-      "tag": "dns-module"
-    },
-    "inbounds": [
-      {
-        "listen": "127.0.0.1",
-        "port": 10808,
-        "protocol": "socks",
-        "tag": "socks",
-        "settings": {
-          "auth": "noauth",
-          "udp": true,
-          "userLevel": 8
-        },
-        "sniffing": {
-          "destOverride": [
-            "http",
-            "tls",
-            "quic"
-          ],
-          "enabled": true,
-          "routeOnly": false
-        }
-      }
-    ],
-    "outbounds": [
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "downloadly.ir",
-          "port": 443,
-          "method": "xchacha20-ietf-poly1305",
-          "password": "0bbb4af7e87d0d20bd60f1c537c213a4"
-        },
-        "tag": "proxy-1",
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        }
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "afranet.com",
-          "port": 443,
-          "method": "chacha20-ietf-poly1305",
-          "password": "4c4aa314de8bad72b4ad6f24a690fd7c"
-        },
-        "tag": "proxy-2",
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        }
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "radioiran.ir",
-          "port": 443,
-          "method": "xchacha20-ietf-poly1305",
-          "password": "464f876ed7e44d3678648b717b6136dc"
-        },
-        "tag": "proxy-3",
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        }
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "mobinnet.ir",
-          "port": 443,
-          "method": "aes-256-gcm",
-          "password": "9fad478988dd57a505b618af1cddd159"
-        },
-        "tag": "proxy-4",
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        }
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "soft98.ir",
-          "port": 443,
-          "method": "xchacha20-ietf-poly1305",
-          "password": "a3039eafe83ce1b06a57100638e3dbd4"
-        },
-        "tag": "proxy-5",
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        }
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "sinabank.ir",
-          "port": 443,
-          "method": "xchacha20-ietf-poly1305",
-          "password": "e2bb7f384bd50e9bbb307bb8ab9508bc"
-        },
-        "tag": "proxy-6",
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        }
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "snapp.market",
-          "port": 443,
-          "method": "chacha20-ietf-poly1305",
-          "password": "7ae437acd1a7a110d3c7b5a6c2b3563b"
-        },
-        "tag": "proxy-7",
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        }
-      },
-      {
-        "protocol": "freedom",
-        "tag": "direct",
-        "streamSettings": {
-          "network": "tcp",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        }
-      },
-      {
-        "protocol": "blackhole",
-        "tag": "block",
-        "settings": {}
-      }
-    ],
-    "log": {
-      "loglevel": "warning"
-    },
-    "remarks": "🇳🇱 Netherlands #67648 KD Fast ⚡️",
+    "remarks": "🇳🇱 Netherlands #27189 KD Fast ⚡️",
     "policy": {
       "levels": {
         "8": {
@@ -1078,7 +718,7 @@
     "log": {
       "loglevel": "warning"
     },
-    "remarks": "🇳🇱 Netherlands #88678 KD Fast ⚡️",
+    "remarks": "🇳🇱 Netherlands #75812 KD Fast ⚡️",
     "policy": {
       "levels": {
         "8": {
@@ -1438,367 +1078,7 @@
     "log": {
       "loglevel": "warning"
     },
-    "remarks": "🇳🇱 Netherlands #46729 KD Fast ⚡️",
-    "policy": {
-      "levels": {
-        "8": {
-          "connIdle": 300,
-          "downlinkOnly": 1,
-          "handshake": 4,
-          "uplinkOnly": 1
-        }
-      }
-    },
-    "routing": {
-      "domainStrategy": "IPIfNonMatch",
-      "balancers": [
-        {
-          "tag": "proxy-balancer",
-          "selector": [
-            "proxy-"
-          ],
-          "strategy": {
-            "type": "leastLoad",
-            "settings": {
-              "expected": 2,
-              "maxRTT": "8s",
-              "tolerance": 0.5
-            }
-          },
-          "fallbackTag": "proxy-1"
-        }
-      ],
-      "rules": [
-        {
-          "type": "field",
-          "network": "udp",
-          "port": "443",
-          "outboundTag": "block"
-        },
-        {
-          "type": "field",
-          "ip": [
-            "geoip:private"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "domain": [
-            "geosite:private"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "domain": [
-            "geosite:category-ads-all"
-          ],
-          "outboundTag": "block"
-        },
-        {
-          "type": "field",
-          "domain": [
-            "geosite:category-ir",
-            "domain:ir"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "ip": [
-            "geoip:ir"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "domain": [
-            "geosite:category-ru"
-          ],
-          "balancerTag": "proxy-balancer"
-        },
-        {
-          "type": "field",
-          "ip": [
-            "geoip:ru"
-          ],
-          "balancerTag": "proxy-balancer"
-        },
-        {
-          "type": "field",
-          "domain": [
-            "geosite:cn"
-          ],
-          "balancerTag": "proxy-balancer"
-        },
-        {
-          "type": "field",
-          "ip": [
-            "geoip:cn"
-          ],
-          "balancerTag": "proxy-balancer"
-        },
-        {
-          "type": "field",
-          "inboundTag": [
-            "domestic-dns_0_0",
-            "domestic-dns_2_0"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "inboundTag": [
-            "dns-module"
-          ],
-          "balancerTag": "proxy-balancer"
-        },
-        {
-          "type": "field",
-          "network": "tcp,udp",
-          "balancerTag": "proxy-balancer"
-        }
-      ]
-    },
-    "burstObservatory": {
-      "subjectSelector": [
-        "proxy-"
-      ],
-      "pingConfig": {
-        "destination": "https://connectivitycheck.gstatic.com/generate_204",
-        "interval": "30s",
-        "sampling": 3,
-        "timeout": "8s",
-        "httpMethod": "HEAD"
-      }
-    }
-  },
-  {
-    "dns": {
-      "disableCache": false,
-      "hosts": {
-        "domain:googleapis.cn": "googleapis.com",
-        "dns.alidns.com": [
-          "223.5.5.5",
-          "223.6.6.6",
-          "2400:3200::1",
-          "2400:3200:baba::1"
-        ],
-        "dns.cloudflare.com": [
-          "162.159.61.8",
-          "172.64.41.8",
-          "2a06:98c1:52::8",
-          "2803:f800:53::8"
-        ],
-        "cloudflare-dns.com": [
-          "104.16.248.249",
-          "104.16.249.249",
-          "2606:4700::6810:f8f9",
-          "2606:4700::6810:f9f9"
-        ],
-        "dns.google": [
-          "8.8.8.8",
-          "8.8.4.4",
-          "2001:4860:4860::8888",
-          "2001:4860:4860::8844"
-        ],
-        "dns.quad9.net": [
-          "9.9.9.9",
-          "149.112.112.112",
-          "2620:fe::fe",
-          "2620:fe::9"
-        ],
-        "one.one.one.one": [
-          "1.1.1.1",
-          "1.0.0.1",
-          "2606:4700:4700::1111",
-          "2606:4700:4700::1001"
-        ],
-        "hamshahrionline.ir": "5.230.231.66",
-        "zhaket.com": "89.144.11.2",
-        "irib.ir": "89.144.38.136",
-        "day24.ir": "89.144.6.21",
-        "mehrnews.com": "89.144.38.128",
-        "flightio.com": "89.144.38.108",
-        "isignal.ir": "157.254.232.100"
-      },
-      "queryStrategy": "UseIPv4",
-      "servers": [
-        {
-          "address": "https://cloudflare-dns.com/dns-query"
-        },
-        {
-          "address": "https://dns.google/dns-query"
-        },
-        {
-          "address": "https://dns.quad9.net/dns-query"
-        }
-      ],
-      "tag": "dns-module"
-    },
-    "inbounds": [
-      {
-        "listen": "127.0.0.1",
-        "port": 10808,
-        "protocol": "socks",
-        "tag": "socks",
-        "settings": {
-          "auth": "noauth",
-          "udp": true,
-          "userLevel": 8
-        },
-        "sniffing": {
-          "destOverride": [
-            "http",
-            "tls",
-            "quic"
-          ],
-          "enabled": true,
-          "routeOnly": false
-        }
-      }
-    ],
-    "outbounds": [
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "hamshahrionline.ir",
-          "port": 443,
-          "method": "xchacha20-ietf-poly1305",
-          "password": "a3039eafe83ce1b06a57100638e3dbd4"
-        },
-        "tag": "proxy-1",
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        }
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "zhaket.com",
-          "port": 443,
-          "method": "xchacha20-ietf-poly1305",
-          "password": "e2bb7f384bd50e9bbb307bb8ab9508bc"
-        },
-        "tag": "proxy-2",
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        }
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "irib.ir",
-          "port": 443,
-          "method": "chacha20-ietf-poly1305",
-          "password": "7ae437acd1a7a110d3c7b5a6c2b3563b"
-        },
-        "tag": "proxy-3",
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        }
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "day24.ir",
-          "port": 443,
-          "method": "xchacha20-ietf-poly1305",
-          "password": "0bbb4af7e87d0d20bd60f1c537c213a4"
-        },
-        "tag": "proxy-4",
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        }
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "mehrnews.com",
-          "port": 443,
-          "method": "chacha20-ietf-poly1305",
-          "password": "4c4aa314de8bad72b4ad6f24a690fd7c"
-        },
-        "tag": "proxy-5",
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        }
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "flightio.com",
-          "port": 443,
-          "method": "aes-256-gcm",
-          "password": "9fad478988dd57a505b618af1cddd159"
-        },
-        "tag": "proxy-6",
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        }
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "isignal.ir",
-          "port": 443,
-          "method": "xchacha20-ietf-poly1305",
-          "password": "464f876ed7e44d3678648b717b6136dc"
-        },
-        "tag": "proxy-7",
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        }
-      },
-      {
-        "protocol": "freedom",
-        "tag": "direct",
-        "streamSettings": {
-          "network": "tcp",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        }
-      },
-      {
-        "protocol": "blackhole",
-        "tag": "block",
-        "settings": {}
-      }
-    ],
-    "log": {
-      "loglevel": "warning"
-    },
-    "remarks": "🇳🇱 Netherlands #28699 KD Fast ⚡️",
+    "remarks": "🇳🇱 Netherlands #83038 KD Fast ⚡️",
     "policy": {
       "levels": {
         "8": {
@@ -2158,367 +1438,7 @@
     "log": {
       "loglevel": "warning"
     },
-    "remarks": "🇳🇱 Netherlands #77497 KD Fast ⚡️",
-    "policy": {
-      "levels": {
-        "8": {
-          "connIdle": 300,
-          "downlinkOnly": 1,
-          "handshake": 4,
-          "uplinkOnly": 1
-        }
-      }
-    },
-    "routing": {
-      "domainStrategy": "IPIfNonMatch",
-      "balancers": [
-        {
-          "tag": "proxy-balancer",
-          "selector": [
-            "proxy-"
-          ],
-          "strategy": {
-            "type": "leastLoad",
-            "settings": {
-              "expected": 2,
-              "maxRTT": "8s",
-              "tolerance": 0.5
-            }
-          },
-          "fallbackTag": "proxy-1"
-        }
-      ],
-      "rules": [
-        {
-          "type": "field",
-          "network": "udp",
-          "port": "443",
-          "outboundTag": "block"
-        },
-        {
-          "type": "field",
-          "ip": [
-            "geoip:private"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "domain": [
-            "geosite:private"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "domain": [
-            "geosite:category-ads-all"
-          ],
-          "outboundTag": "block"
-        },
-        {
-          "type": "field",
-          "domain": [
-            "geosite:category-ir",
-            "domain:ir"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "ip": [
-            "geoip:ir"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "domain": [
-            "geosite:category-ru"
-          ],
-          "balancerTag": "proxy-balancer"
-        },
-        {
-          "type": "field",
-          "ip": [
-            "geoip:ru"
-          ],
-          "balancerTag": "proxy-balancer"
-        },
-        {
-          "type": "field",
-          "domain": [
-            "geosite:cn"
-          ],
-          "balancerTag": "proxy-balancer"
-        },
-        {
-          "type": "field",
-          "ip": [
-            "geoip:cn"
-          ],
-          "balancerTag": "proxy-balancer"
-        },
-        {
-          "type": "field",
-          "inboundTag": [
-            "domestic-dns_0_0",
-            "domestic-dns_2_0"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "inboundTag": [
-            "dns-module"
-          ],
-          "balancerTag": "proxy-balancer"
-        },
-        {
-          "type": "field",
-          "network": "tcp,udp",
-          "balancerTag": "proxy-balancer"
-        }
-      ]
-    },
-    "burstObservatory": {
-      "subjectSelector": [
-        "proxy-"
-      ],
-      "pingConfig": {
-        "destination": "https://connectivitycheck.gstatic.com/generate_204",
-        "interval": "30s",
-        "sampling": 3,
-        "timeout": "8s",
-        "httpMethod": "HEAD"
-      }
-    }
-  },
-  {
-    "dns": {
-      "disableCache": false,
-      "hosts": {
-        "domain:googleapis.cn": "googleapis.com",
-        "dns.alidns.com": [
-          "223.5.5.5",
-          "223.6.6.6",
-          "2400:3200::1",
-          "2400:3200:baba::1"
-        ],
-        "dns.cloudflare.com": [
-          "162.159.61.8",
-          "172.64.41.8",
-          "2a06:98c1:52::8",
-          "2803:f800:53::8"
-        ],
-        "cloudflare-dns.com": [
-          "104.16.248.249",
-          "104.16.249.249",
-          "2606:4700::6810:f8f9",
-          "2606:4700::6810:f9f9"
-        ],
-        "dns.google": [
-          "8.8.8.8",
-          "8.8.4.4",
-          "2001:4860:4860::8888",
-          "2001:4860:4860::8844"
-        ],
-        "dns.quad9.net": [
-          "9.9.9.9",
-          "149.112.112.112",
-          "2620:fe::fe",
-          "2620:fe::9"
-        ],
-        "one.one.one.one": [
-          "1.1.1.1",
-          "1.0.0.1",
-          "2606:4700:4700::1111",
-          "2606:4700:4700::1001"
-        ],
-        "hamshahrionline.ir": "5.230.231.66",
-        "zhaket.com": "89.144.11.2",
-        "irib.ir": "89.144.38.136",
-        "day24.ir": "89.144.6.21",
-        "mehrnews.com": "89.144.38.128",
-        "flightio.com": "89.144.38.108",
-        "isignal.ir": "157.254.232.100"
-      },
-      "queryStrategy": "UseIPv4",
-      "servers": [
-        {
-          "address": "https://cloudflare-dns.com/dns-query"
-        },
-        {
-          "address": "https://dns.google/dns-query"
-        },
-        {
-          "address": "https://dns.quad9.net/dns-query"
-        }
-      ],
-      "tag": "dns-module"
-    },
-    "inbounds": [
-      {
-        "listen": "127.0.0.1",
-        "port": 10808,
-        "protocol": "socks",
-        "tag": "socks",
-        "settings": {
-          "auth": "noauth",
-          "udp": true,
-          "userLevel": 8
-        },
-        "sniffing": {
-          "destOverride": [
-            "http",
-            "tls",
-            "quic"
-          ],
-          "enabled": true,
-          "routeOnly": false
-        }
-      }
-    ],
-    "outbounds": [
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "hamshahrionline.ir",
-          "port": 443,
-          "method": "xchacha20-ietf-poly1305",
-          "password": "a3039eafe83ce1b06a57100638e3dbd4"
-        },
-        "tag": "proxy-1",
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        }
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "zhaket.com",
-          "port": 443,
-          "method": "xchacha20-ietf-poly1305",
-          "password": "e2bb7f384bd50e9bbb307bb8ab9508bc"
-        },
-        "tag": "proxy-2",
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        }
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "irib.ir",
-          "port": 443,
-          "method": "chacha20-ietf-poly1305",
-          "password": "7ae437acd1a7a110d3c7b5a6c2b3563b"
-        },
-        "tag": "proxy-3",
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        }
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "day24.ir",
-          "port": 443,
-          "method": "xchacha20-ietf-poly1305",
-          "password": "0bbb4af7e87d0d20bd60f1c537c213a4"
-        },
-        "tag": "proxy-4",
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        }
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "mehrnews.com",
-          "port": 443,
-          "method": "chacha20-ietf-poly1305",
-          "password": "4c4aa314de8bad72b4ad6f24a690fd7c"
-        },
-        "tag": "proxy-5",
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        }
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "flightio.com",
-          "port": 443,
-          "method": "aes-256-gcm",
-          "password": "9fad478988dd57a505b618af1cddd159"
-        },
-        "tag": "proxy-6",
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        }
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "isignal.ir",
-          "port": 443,
-          "method": "xchacha20-ietf-poly1305",
-          "password": "464f876ed7e44d3678648b717b6136dc"
-        },
-        "tag": "proxy-7",
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        }
-      },
-      {
-        "protocol": "freedom",
-        "tag": "direct",
-        "streamSettings": {
-          "network": "tcp",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        }
-      },
-      {
-        "protocol": "blackhole",
-        "tag": "block",
-        "settings": {}
-      }
-    ],
-    "log": {
-      "loglevel": "warning"
-    },
-    "remarks": "🇳🇱 Netherlands #91405 KD Fast ⚡️",
+    "remarks": "🇳🇱 Netherlands #70728 KD Fast ⚡️",
     "policy": {
       "levels": {
         "8": {
@@ -2878,7 +1798,367 @@
     "log": {
       "loglevel": "warning"
     },
-    "remarks": "🇳🇱 Netherlands #32662 KD Fast ⚡️",
+    "remarks": "🇳🇱 Netherlands #26828 KD Fast ⚡️",
+    "policy": {
+      "levels": {
+        "8": {
+          "connIdle": 300,
+          "downlinkOnly": 1,
+          "handshake": 4,
+          "uplinkOnly": 1
+        }
+      }
+    },
+    "routing": {
+      "domainStrategy": "IPIfNonMatch",
+      "balancers": [
+        {
+          "tag": "proxy-balancer",
+          "selector": [
+            "proxy-"
+          ],
+          "strategy": {
+            "type": "leastLoad",
+            "settings": {
+              "expected": 2,
+              "maxRTT": "8s",
+              "tolerance": 0.5
+            }
+          },
+          "fallbackTag": "proxy-1"
+        }
+      ],
+      "rules": [
+        {
+          "type": "field",
+          "network": "udp",
+          "port": "443",
+          "outboundTag": "block"
+        },
+        {
+          "type": "field",
+          "ip": [
+            "geoip:private"
+          ],
+          "outboundTag": "direct"
+        },
+        {
+          "type": "field",
+          "domain": [
+            "geosite:private"
+          ],
+          "outboundTag": "direct"
+        },
+        {
+          "type": "field",
+          "domain": [
+            "geosite:category-ads-all"
+          ],
+          "outboundTag": "block"
+        },
+        {
+          "type": "field",
+          "domain": [
+            "geosite:category-ir",
+            "domain:ir"
+          ],
+          "outboundTag": "direct"
+        },
+        {
+          "type": "field",
+          "ip": [
+            "geoip:ir"
+          ],
+          "outboundTag": "direct"
+        },
+        {
+          "type": "field",
+          "domain": [
+            "geosite:category-ru"
+          ],
+          "balancerTag": "proxy-balancer"
+        },
+        {
+          "type": "field",
+          "ip": [
+            "geoip:ru"
+          ],
+          "balancerTag": "proxy-balancer"
+        },
+        {
+          "type": "field",
+          "domain": [
+            "geosite:cn"
+          ],
+          "balancerTag": "proxy-balancer"
+        },
+        {
+          "type": "field",
+          "ip": [
+            "geoip:cn"
+          ],
+          "balancerTag": "proxy-balancer"
+        },
+        {
+          "type": "field",
+          "inboundTag": [
+            "domestic-dns_0_0",
+            "domestic-dns_2_0"
+          ],
+          "outboundTag": "direct"
+        },
+        {
+          "type": "field",
+          "inboundTag": [
+            "dns-module"
+          ],
+          "balancerTag": "proxy-balancer"
+        },
+        {
+          "type": "field",
+          "network": "tcp,udp",
+          "balancerTag": "proxy-balancer"
+        }
+      ]
+    },
+    "burstObservatory": {
+      "subjectSelector": [
+        "proxy-"
+      ],
+      "pingConfig": {
+        "destination": "https://connectivitycheck.gstatic.com/generate_204",
+        "interval": "30s",
+        "sampling": 3,
+        "timeout": "8s",
+        "httpMethod": "HEAD"
+      }
+    }
+  },
+  {
+    "dns": {
+      "disableCache": false,
+      "hosts": {
+        "domain:googleapis.cn": "googleapis.com",
+        "dns.alidns.com": [
+          "223.5.5.5",
+          "223.6.6.6",
+          "2400:3200::1",
+          "2400:3200:baba::1"
+        ],
+        "dns.cloudflare.com": [
+          "162.159.61.8",
+          "172.64.41.8",
+          "2a06:98c1:52::8",
+          "2803:f800:53::8"
+        ],
+        "cloudflare-dns.com": [
+          "104.16.248.249",
+          "104.16.249.249",
+          "2606:4700::6810:f8f9",
+          "2606:4700::6810:f9f9"
+        ],
+        "dns.google": [
+          "8.8.8.8",
+          "8.8.4.4",
+          "2001:4860:4860::8888",
+          "2001:4860:4860::8844"
+        ],
+        "dns.quad9.net": [
+          "9.9.9.9",
+          "149.112.112.112",
+          "2620:fe::fe",
+          "2620:fe::9"
+        ],
+        "one.one.one.one": [
+          "1.1.1.1",
+          "1.0.0.1",
+          "2606:4700:4700::1111",
+          "2606:4700:4700::1001"
+        ],
+        "downloadly.ir": "89.144.6.21",
+        "afranet.com": "89.144.38.129",
+        "radioiran.ir": "157.254.232.100",
+        "mobinnet.ir": "89.144.38.109",
+        "soft98.ir": "5.230.231.66",
+        "sinabank.ir": "89.144.11.2",
+        "snapp.market": "89.144.38.137"
+      },
+      "queryStrategy": "UseIPv4",
+      "servers": [
+        {
+          "address": "https://cloudflare-dns.com/dns-query"
+        },
+        {
+          "address": "https://dns.google/dns-query"
+        },
+        {
+          "address": "https://dns.quad9.net/dns-query"
+        }
+      ],
+      "tag": "dns-module"
+    },
+    "inbounds": [
+      {
+        "listen": "127.0.0.1",
+        "port": 10808,
+        "protocol": "socks",
+        "tag": "socks",
+        "settings": {
+          "auth": "noauth",
+          "udp": true,
+          "userLevel": 8
+        },
+        "sniffing": {
+          "destOverride": [
+            "http",
+            "tls",
+            "quic"
+          ],
+          "enabled": true,
+          "routeOnly": false
+        }
+      }
+    ],
+    "outbounds": [
+      {
+        "protocol": "shadowsocks",
+        "settings": {
+          "address": "downloadly.ir",
+          "port": 443,
+          "method": "xchacha20-ietf-poly1305",
+          "password": "0bbb4af7e87d0d20bd60f1c537c213a4"
+        },
+        "tag": "proxy-1",
+        "streamSettings": {
+          "network": "tcp",
+          "security": "none",
+          "sockopt": {
+            "domainStrategy": "UseIP"
+          }
+        }
+      },
+      {
+        "protocol": "shadowsocks",
+        "settings": {
+          "address": "afranet.com",
+          "port": 443,
+          "method": "chacha20-ietf-poly1305",
+          "password": "4c4aa314de8bad72b4ad6f24a690fd7c"
+        },
+        "tag": "proxy-2",
+        "streamSettings": {
+          "network": "tcp",
+          "security": "none",
+          "sockopt": {
+            "domainStrategy": "UseIP"
+          }
+        }
+      },
+      {
+        "protocol": "shadowsocks",
+        "settings": {
+          "address": "radioiran.ir",
+          "port": 443,
+          "method": "xchacha20-ietf-poly1305",
+          "password": "464f876ed7e44d3678648b717b6136dc"
+        },
+        "tag": "proxy-3",
+        "streamSettings": {
+          "network": "tcp",
+          "security": "none",
+          "sockopt": {
+            "domainStrategy": "UseIP"
+          }
+        }
+      },
+      {
+        "protocol": "shadowsocks",
+        "settings": {
+          "address": "mobinnet.ir",
+          "port": 443,
+          "method": "aes-256-gcm",
+          "password": "9fad478988dd57a505b618af1cddd159"
+        },
+        "tag": "proxy-4",
+        "streamSettings": {
+          "network": "tcp",
+          "security": "none",
+          "sockopt": {
+            "domainStrategy": "UseIP"
+          }
+        }
+      },
+      {
+        "protocol": "shadowsocks",
+        "settings": {
+          "address": "soft98.ir",
+          "port": 443,
+          "method": "xchacha20-ietf-poly1305",
+          "password": "a3039eafe83ce1b06a57100638e3dbd4"
+        },
+        "tag": "proxy-5",
+        "streamSettings": {
+          "network": "tcp",
+          "security": "none",
+          "sockopt": {
+            "domainStrategy": "UseIP"
+          }
+        }
+      },
+      {
+        "protocol": "shadowsocks",
+        "settings": {
+          "address": "sinabank.ir",
+          "port": 443,
+          "method": "xchacha20-ietf-poly1305",
+          "password": "e2bb7f384bd50e9bbb307bb8ab9508bc"
+        },
+        "tag": "proxy-6",
+        "streamSettings": {
+          "network": "tcp",
+          "security": "none",
+          "sockopt": {
+            "domainStrategy": "UseIP"
+          }
+        }
+      },
+      {
+        "protocol": "shadowsocks",
+        "settings": {
+          "address": "snapp.market",
+          "port": 443,
+          "method": "chacha20-ietf-poly1305",
+          "password": "7ae437acd1a7a110d3c7b5a6c2b3563b"
+        },
+        "tag": "proxy-7",
+        "streamSettings": {
+          "network": "tcp",
+          "security": "none",
+          "sockopt": {
+            "domainStrategy": "UseIP"
+          }
+        }
+      },
+      {
+        "protocol": "freedom",
+        "tag": "direct",
+        "streamSettings": {
+          "network": "tcp",
+          "sockopt": {
+            "domainStrategy": "UseIP"
+          }
+        }
+      },
+      {
+        "protocol": "blackhole",
+        "tag": "block",
+        "settings": {}
+      }
+    ],
+    "log": {
+      "loglevel": "warning"
+    },
+    "remarks": "🇳🇱 Netherlands #80998 KD Fast ⚡️",
     "policy": {
       "levels": {
         "8": {
@@ -25931,7 +25211,7 @@
     "remarks": "🇳🇬 Nigeria"
   },
   {
-    "remarks": "🇩🇪 Germany #851719 LN Fast ⚡ (for Iran)",
+    "remarks": "🇩🇪 Germany #252055 LN Fast ⚡ (for Iran)",
     "log": {
       "loglevel": "warning"
     },
@@ -25971,7 +25251,47 @@
     ]
   },
   {
-    "remarks": "🇩🇪 Germany #805503 LN Fast ⚡ (for Iran)",
+    "remarks": "🇩🇪 Germany #361540 LN Fast ⚡ (for Iran)",
+    "log": {
+      "loglevel": "warning"
+    },
+    "dns": {
+      "servers": [
+        "8.8.8.8",
+        "1.1.1.1"
+      ]
+    },
+    "inbounds": [
+      {
+        "tag": "socks-in",
+        "listen": "127.0.0.1",
+        "port": 10808,
+        "protocol": "socks",
+        "settings": {
+          "auth": "noauth",
+          "udp": true
+        }
+      }
+    ],
+    "outbounds": [
+      {
+        "protocol": "shadowsocks",
+        "settings": {
+          "servers": [
+            {
+              "address": "16.60.164.187",
+              "port": 443,
+              "method": "2022-blake3-chacha20-poly1305",
+              "password": "Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4="
+            }
+          ]
+        },
+        "tag": "proxy1"
+      }
+    ]
+  },
+  {
+    "remarks": "🇩🇪 Germany #794238 LN Fast ⚡ (for Iran)",
     "log": {
       "loglevel": "warning"
     },
@@ -26026,46 +25346,6 @@
     ]
   },
   {
-    "remarks": "🇩🇪 Germany #396430 LN Fast ⚡ (for Iran)",
-    "log": {
-      "loglevel": "warning"
-    },
-    "dns": {
-      "servers": [
-        "8.8.8.8",
-        "1.1.1.1"
-      ]
-    },
-    "inbounds": [
-      {
-        "tag": "socks-in",
-        "listen": "127.0.0.1",
-        "port": 10808,
-        "protocol": "socks",
-        "settings": {
-          "auth": "noauth",
-          "udp": true
-        }
-      }
-    ],
-    "outbounds": [
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "servers": [
-            {
-              "address": "16.60.164.187",
-              "port": 443,
-              "method": "2022-blake3-chacha20-poly1305",
-              "password": "Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4="
-            }
-          ]
-        },
-        "tag": "proxy1"
-      }
-    ]
-  },
-  {
     "dns": {
       "disableCache": false,
       "hosts": {
@@ -26289,367 +25569,7 @@
     "log": {
       "loglevel": "warning"
     },
-    "remarks": "🇳🇱 Netherlands #93135 KD Fast ⚡️ (for Iran)",
-    "policy": {
-      "levels": {
-        "8": {
-          "connIdle": 300,
-          "downlinkOnly": 1,
-          "handshake": 4,
-          "uplinkOnly": 1
-        }
-      }
-    },
-    "routing": {
-      "domainStrategy": "IPIfNonMatch",
-      "balancers": [
-        {
-          "tag": "proxy-balancer",
-          "selector": [
-            "proxy-"
-          ],
-          "strategy": {
-            "type": "leastLoad",
-            "settings": {
-              "expected": 2,
-              "maxRTT": "8s",
-              "tolerance": 0.5
-            }
-          },
-          "fallbackTag": "proxy-1"
-        }
-      ],
-      "rules": [
-        {
-          "type": "field",
-          "network": "udp",
-          "port": "443",
-          "outboundTag": "block"
-        },
-        {
-          "type": "field",
-          "ip": [
-            "geoip:private"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "domain": [
-            "geosite:private"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "domain": [
-            "geosite:category-ads-all"
-          ],
-          "outboundTag": "block"
-        },
-        {
-          "type": "field",
-          "domain": [
-            "geosite:category-ir",
-            "domain:ir"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "ip": [
-            "geoip:ir"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "domain": [
-            "geosite:category-ru"
-          ],
-          "balancerTag": "proxy-balancer"
-        },
-        {
-          "type": "field",
-          "ip": [
-            "geoip:ru"
-          ],
-          "balancerTag": "proxy-balancer"
-        },
-        {
-          "type": "field",
-          "domain": [
-            "geosite:cn"
-          ],
-          "balancerTag": "proxy-balancer"
-        },
-        {
-          "type": "field",
-          "ip": [
-            "geoip:cn"
-          ],
-          "balancerTag": "proxy-balancer"
-        },
-        {
-          "type": "field",
-          "inboundTag": [
-            "domestic-dns_0_0",
-            "domestic-dns_2_0"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "inboundTag": [
-            "dns-module"
-          ],
-          "balancerTag": "proxy-balancer"
-        },
-        {
-          "type": "field",
-          "network": "tcp,udp",
-          "balancerTag": "proxy-balancer"
-        }
-      ]
-    },
-    "burstObservatory": {
-      "subjectSelector": [
-        "proxy-"
-      ],
-      "pingConfig": {
-        "destination": "https://connectivitycheck.gstatic.com/generate_204",
-        "interval": "30s",
-        "sampling": 3,
-        "timeout": "8s",
-        "httpMethod": "HEAD"
-      }
-    }
-  },
-  {
-    "dns": {
-      "disableCache": false,
-      "hosts": {
-        "domain:googleapis.cn": "googleapis.com",
-        "dns.alidns.com": [
-          "223.5.5.5",
-          "223.6.6.6",
-          "2400:3200::1",
-          "2400:3200:baba::1"
-        ],
-        "dns.cloudflare.com": [
-          "162.159.61.8",
-          "172.64.41.8",
-          "2a06:98c1:52::8",
-          "2803:f800:53::8"
-        ],
-        "cloudflare-dns.com": [
-          "104.16.248.249",
-          "104.16.249.249",
-          "2606:4700::6810:f8f9",
-          "2606:4700::6810:f9f9"
-        ],
-        "dns.google": [
-          "8.8.8.8",
-          "8.8.4.4",
-          "2001:4860:4860::8888",
-          "2001:4860:4860::8844"
-        ],
-        "dns.quad9.net": [
-          "9.9.9.9",
-          "149.112.112.112",
-          "2620:fe::fe",
-          "2620:fe::9"
-        ],
-        "one.one.one.one": [
-          "1.1.1.1",
-          "1.0.0.1",
-          "2606:4700:4700::1111",
-          "2606:4700:4700::1001"
-        ],
-        "downloadly.ir": "89.144.6.21",
-        "afranet.com": "89.144.38.129",
-        "radioiran.ir": "157.254.232.100",
-        "mobinnet.ir": "89.144.38.109",
-        "soft98.ir": "5.230.231.66",
-        "sinabank.ir": "89.144.11.2",
-        "snapp.market": "89.144.38.137"
-      },
-      "queryStrategy": "UseIPv4",
-      "servers": [
-        {
-          "address": "https://cloudflare-dns.com/dns-query"
-        },
-        {
-          "address": "https://dns.google/dns-query"
-        },
-        {
-          "address": "https://dns.quad9.net/dns-query"
-        }
-      ],
-      "tag": "dns-module"
-    },
-    "inbounds": [
-      {
-        "listen": "127.0.0.1",
-        "port": 10808,
-        "protocol": "socks",
-        "tag": "socks",
-        "settings": {
-          "auth": "noauth",
-          "udp": true,
-          "userLevel": 8
-        },
-        "sniffing": {
-          "destOverride": [
-            "http",
-            "tls",
-            "quic"
-          ],
-          "enabled": true,
-          "routeOnly": false
-        }
-      }
-    ],
-    "outbounds": [
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "downloadly.ir",
-          "port": 443,
-          "method": "xchacha20-ietf-poly1305",
-          "password": "0bbb4af7e87d0d20bd60f1c537c213a4"
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        },
-        "tag": "proxy1"
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "afranet.com",
-          "port": 443,
-          "method": "chacha20-ietf-poly1305",
-          "password": "4c4aa314de8bad72b4ad6f24a690fd7c"
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        },
-        "tag": "proxy2"
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "radioiran.ir",
-          "port": 443,
-          "method": "xchacha20-ietf-poly1305",
-          "password": "464f876ed7e44d3678648b717b6136dc"
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        },
-        "tag": "proxy3"
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "mobinnet.ir",
-          "port": 443,
-          "method": "aes-256-gcm",
-          "password": "9fad478988dd57a505b618af1cddd159"
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        },
-        "tag": "proxy4"
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "soft98.ir",
-          "port": 443,
-          "method": "xchacha20-ietf-poly1305",
-          "password": "a3039eafe83ce1b06a57100638e3dbd4"
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        },
-        "tag": "proxy5"
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "sinabank.ir",
-          "port": 443,
-          "method": "xchacha20-ietf-poly1305",
-          "password": "e2bb7f384bd50e9bbb307bb8ab9508bc"
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        },
-        "tag": "proxy6"
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "snapp.market",
-          "port": 443,
-          "method": "chacha20-ietf-poly1305",
-          "password": "7ae437acd1a7a110d3c7b5a6c2b3563b"
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        },
-        "tag": "proxy7"
-      },
-      {
-        "protocol": "freedom",
-        "tag": "direct",
-        "streamSettings": {
-          "network": "tcp",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        }
-      },
-      {
-        "protocol": "blackhole",
-        "tag": "block",
-        "settings": {}
-      }
-    ],
-    "log": {
-      "loglevel": "warning"
-    },
-    "remarks": "🇳🇱 Netherlands #67648 KD Fast ⚡️ (for Iran)",
+    "remarks": "🇳🇱 Netherlands #27189 KD Fast ⚡️ (for Iran)",
     "policy": {
       "levels": {
         "8": {
@@ -27009,7 +25929,7 @@
     "log": {
       "loglevel": "warning"
     },
-    "remarks": "🇳🇱 Netherlands #88678 KD Fast ⚡️ (for Iran)",
+    "remarks": "🇳🇱 Netherlands #75812 KD Fast ⚡️ (for Iran)",
     "policy": {
       "levels": {
         "8": {
@@ -27369,367 +26289,7 @@
     "log": {
       "loglevel": "warning"
     },
-    "remarks": "🇳🇱 Netherlands #46729 KD Fast ⚡️ (for Iran)",
-    "policy": {
-      "levels": {
-        "8": {
-          "connIdle": 300,
-          "downlinkOnly": 1,
-          "handshake": 4,
-          "uplinkOnly": 1
-        }
-      }
-    },
-    "routing": {
-      "domainStrategy": "IPIfNonMatch",
-      "balancers": [
-        {
-          "tag": "proxy-balancer",
-          "selector": [
-            "proxy-"
-          ],
-          "strategy": {
-            "type": "leastLoad",
-            "settings": {
-              "expected": 2,
-              "maxRTT": "8s",
-              "tolerance": 0.5
-            }
-          },
-          "fallbackTag": "proxy-1"
-        }
-      ],
-      "rules": [
-        {
-          "type": "field",
-          "network": "udp",
-          "port": "443",
-          "outboundTag": "block"
-        },
-        {
-          "type": "field",
-          "ip": [
-            "geoip:private"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "domain": [
-            "geosite:private"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "domain": [
-            "geosite:category-ads-all"
-          ],
-          "outboundTag": "block"
-        },
-        {
-          "type": "field",
-          "domain": [
-            "geosite:category-ir",
-            "domain:ir"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "ip": [
-            "geoip:ir"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "domain": [
-            "geosite:category-ru"
-          ],
-          "balancerTag": "proxy-balancer"
-        },
-        {
-          "type": "field",
-          "ip": [
-            "geoip:ru"
-          ],
-          "balancerTag": "proxy-balancer"
-        },
-        {
-          "type": "field",
-          "domain": [
-            "geosite:cn"
-          ],
-          "balancerTag": "proxy-balancer"
-        },
-        {
-          "type": "field",
-          "ip": [
-            "geoip:cn"
-          ],
-          "balancerTag": "proxy-balancer"
-        },
-        {
-          "type": "field",
-          "inboundTag": [
-            "domestic-dns_0_0",
-            "domestic-dns_2_0"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "inboundTag": [
-            "dns-module"
-          ],
-          "balancerTag": "proxy-balancer"
-        },
-        {
-          "type": "field",
-          "network": "tcp,udp",
-          "balancerTag": "proxy-balancer"
-        }
-      ]
-    },
-    "burstObservatory": {
-      "subjectSelector": [
-        "proxy-"
-      ],
-      "pingConfig": {
-        "destination": "https://connectivitycheck.gstatic.com/generate_204",
-        "interval": "30s",
-        "sampling": 3,
-        "timeout": "8s",
-        "httpMethod": "HEAD"
-      }
-    }
-  },
-  {
-    "dns": {
-      "disableCache": false,
-      "hosts": {
-        "domain:googleapis.cn": "googleapis.com",
-        "dns.alidns.com": [
-          "223.5.5.5",
-          "223.6.6.6",
-          "2400:3200::1",
-          "2400:3200:baba::1"
-        ],
-        "dns.cloudflare.com": [
-          "162.159.61.8",
-          "172.64.41.8",
-          "2a06:98c1:52::8",
-          "2803:f800:53::8"
-        ],
-        "cloudflare-dns.com": [
-          "104.16.248.249",
-          "104.16.249.249",
-          "2606:4700::6810:f8f9",
-          "2606:4700::6810:f9f9"
-        ],
-        "dns.google": [
-          "8.8.8.8",
-          "8.8.4.4",
-          "2001:4860:4860::8888",
-          "2001:4860:4860::8844"
-        ],
-        "dns.quad9.net": [
-          "9.9.9.9",
-          "149.112.112.112",
-          "2620:fe::fe",
-          "2620:fe::9"
-        ],
-        "one.one.one.one": [
-          "1.1.1.1",
-          "1.0.0.1",
-          "2606:4700:4700::1111",
-          "2606:4700:4700::1001"
-        ],
-        "hamshahrionline.ir": "5.230.231.66",
-        "zhaket.com": "89.144.11.2",
-        "irib.ir": "89.144.38.136",
-        "day24.ir": "89.144.6.21",
-        "mehrnews.com": "89.144.38.128",
-        "flightio.com": "89.144.38.108",
-        "isignal.ir": "157.254.232.100"
-      },
-      "queryStrategy": "UseIPv4",
-      "servers": [
-        {
-          "address": "https://cloudflare-dns.com/dns-query"
-        },
-        {
-          "address": "https://dns.google/dns-query"
-        },
-        {
-          "address": "https://dns.quad9.net/dns-query"
-        }
-      ],
-      "tag": "dns-module"
-    },
-    "inbounds": [
-      {
-        "listen": "127.0.0.1",
-        "port": 10808,
-        "protocol": "socks",
-        "tag": "socks",
-        "settings": {
-          "auth": "noauth",
-          "udp": true,
-          "userLevel": 8
-        },
-        "sniffing": {
-          "destOverride": [
-            "http",
-            "tls",
-            "quic"
-          ],
-          "enabled": true,
-          "routeOnly": false
-        }
-      }
-    ],
-    "outbounds": [
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "hamshahrionline.ir",
-          "port": 443,
-          "method": "xchacha20-ietf-poly1305",
-          "password": "a3039eafe83ce1b06a57100638e3dbd4"
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        },
-        "tag": "proxy1"
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "zhaket.com",
-          "port": 443,
-          "method": "xchacha20-ietf-poly1305",
-          "password": "e2bb7f384bd50e9bbb307bb8ab9508bc"
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        },
-        "tag": "proxy2"
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "irib.ir",
-          "port": 443,
-          "method": "chacha20-ietf-poly1305",
-          "password": "7ae437acd1a7a110d3c7b5a6c2b3563b"
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        },
-        "tag": "proxy3"
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "day24.ir",
-          "port": 443,
-          "method": "xchacha20-ietf-poly1305",
-          "password": "0bbb4af7e87d0d20bd60f1c537c213a4"
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        },
-        "tag": "proxy4"
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "mehrnews.com",
-          "port": 443,
-          "method": "chacha20-ietf-poly1305",
-          "password": "4c4aa314de8bad72b4ad6f24a690fd7c"
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        },
-        "tag": "proxy5"
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "flightio.com",
-          "port": 443,
-          "method": "aes-256-gcm",
-          "password": "9fad478988dd57a505b618af1cddd159"
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        },
-        "tag": "proxy6"
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "isignal.ir",
-          "port": 443,
-          "method": "xchacha20-ietf-poly1305",
-          "password": "464f876ed7e44d3678648b717b6136dc"
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        },
-        "tag": "proxy7"
-      },
-      {
-        "protocol": "freedom",
-        "tag": "direct",
-        "streamSettings": {
-          "network": "tcp",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        }
-      },
-      {
-        "protocol": "blackhole",
-        "tag": "block",
-        "settings": {}
-      }
-    ],
-    "log": {
-      "loglevel": "warning"
-    },
-    "remarks": "🇳🇱 Netherlands #28699 KD Fast ⚡️ (for Iran)",
+    "remarks": "🇳🇱 Netherlands #83038 KD Fast ⚡️ (for Iran)",
     "policy": {
       "levels": {
         "8": {
@@ -28089,367 +26649,7 @@
     "log": {
       "loglevel": "warning"
     },
-    "remarks": "🇳🇱 Netherlands #77497 KD Fast ⚡️ (for Iran)",
-    "policy": {
-      "levels": {
-        "8": {
-          "connIdle": 300,
-          "downlinkOnly": 1,
-          "handshake": 4,
-          "uplinkOnly": 1
-        }
-      }
-    },
-    "routing": {
-      "domainStrategy": "IPIfNonMatch",
-      "balancers": [
-        {
-          "tag": "proxy-balancer",
-          "selector": [
-            "proxy-"
-          ],
-          "strategy": {
-            "type": "leastLoad",
-            "settings": {
-              "expected": 2,
-              "maxRTT": "8s",
-              "tolerance": 0.5
-            }
-          },
-          "fallbackTag": "proxy-1"
-        }
-      ],
-      "rules": [
-        {
-          "type": "field",
-          "network": "udp",
-          "port": "443",
-          "outboundTag": "block"
-        },
-        {
-          "type": "field",
-          "ip": [
-            "geoip:private"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "domain": [
-            "geosite:private"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "domain": [
-            "geosite:category-ads-all"
-          ],
-          "outboundTag": "block"
-        },
-        {
-          "type": "field",
-          "domain": [
-            "geosite:category-ir",
-            "domain:ir"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "ip": [
-            "geoip:ir"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "domain": [
-            "geosite:category-ru"
-          ],
-          "balancerTag": "proxy-balancer"
-        },
-        {
-          "type": "field",
-          "ip": [
-            "geoip:ru"
-          ],
-          "balancerTag": "proxy-balancer"
-        },
-        {
-          "type": "field",
-          "domain": [
-            "geosite:cn"
-          ],
-          "balancerTag": "proxy-balancer"
-        },
-        {
-          "type": "field",
-          "ip": [
-            "geoip:cn"
-          ],
-          "balancerTag": "proxy-balancer"
-        },
-        {
-          "type": "field",
-          "inboundTag": [
-            "domestic-dns_0_0",
-            "domestic-dns_2_0"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "inboundTag": [
-            "dns-module"
-          ],
-          "balancerTag": "proxy-balancer"
-        },
-        {
-          "type": "field",
-          "network": "tcp,udp",
-          "balancerTag": "proxy-balancer"
-        }
-      ]
-    },
-    "burstObservatory": {
-      "subjectSelector": [
-        "proxy-"
-      ],
-      "pingConfig": {
-        "destination": "https://connectivitycheck.gstatic.com/generate_204",
-        "interval": "30s",
-        "sampling": 3,
-        "timeout": "8s",
-        "httpMethod": "HEAD"
-      }
-    }
-  },
-  {
-    "dns": {
-      "disableCache": false,
-      "hosts": {
-        "domain:googleapis.cn": "googleapis.com",
-        "dns.alidns.com": [
-          "223.5.5.5",
-          "223.6.6.6",
-          "2400:3200::1",
-          "2400:3200:baba::1"
-        ],
-        "dns.cloudflare.com": [
-          "162.159.61.8",
-          "172.64.41.8",
-          "2a06:98c1:52::8",
-          "2803:f800:53::8"
-        ],
-        "cloudflare-dns.com": [
-          "104.16.248.249",
-          "104.16.249.249",
-          "2606:4700::6810:f8f9",
-          "2606:4700::6810:f9f9"
-        ],
-        "dns.google": [
-          "8.8.8.8",
-          "8.8.4.4",
-          "2001:4860:4860::8888",
-          "2001:4860:4860::8844"
-        ],
-        "dns.quad9.net": [
-          "9.9.9.9",
-          "149.112.112.112",
-          "2620:fe::fe",
-          "2620:fe::9"
-        ],
-        "one.one.one.one": [
-          "1.1.1.1",
-          "1.0.0.1",
-          "2606:4700:4700::1111",
-          "2606:4700:4700::1001"
-        ],
-        "hamshahrionline.ir": "5.230.231.66",
-        "zhaket.com": "89.144.11.2",
-        "irib.ir": "89.144.38.136",
-        "day24.ir": "89.144.6.21",
-        "mehrnews.com": "89.144.38.128",
-        "flightio.com": "89.144.38.108",
-        "isignal.ir": "157.254.232.100"
-      },
-      "queryStrategy": "UseIPv4",
-      "servers": [
-        {
-          "address": "https://cloudflare-dns.com/dns-query"
-        },
-        {
-          "address": "https://dns.google/dns-query"
-        },
-        {
-          "address": "https://dns.quad9.net/dns-query"
-        }
-      ],
-      "tag": "dns-module"
-    },
-    "inbounds": [
-      {
-        "listen": "127.0.0.1",
-        "port": 10808,
-        "protocol": "socks",
-        "tag": "socks",
-        "settings": {
-          "auth": "noauth",
-          "udp": true,
-          "userLevel": 8
-        },
-        "sniffing": {
-          "destOverride": [
-            "http",
-            "tls",
-            "quic"
-          ],
-          "enabled": true,
-          "routeOnly": false
-        }
-      }
-    ],
-    "outbounds": [
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "hamshahrionline.ir",
-          "port": 443,
-          "method": "xchacha20-ietf-poly1305",
-          "password": "a3039eafe83ce1b06a57100638e3dbd4"
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        },
-        "tag": "proxy1"
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "zhaket.com",
-          "port": 443,
-          "method": "xchacha20-ietf-poly1305",
-          "password": "e2bb7f384bd50e9bbb307bb8ab9508bc"
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        },
-        "tag": "proxy2"
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "irib.ir",
-          "port": 443,
-          "method": "chacha20-ietf-poly1305",
-          "password": "7ae437acd1a7a110d3c7b5a6c2b3563b"
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        },
-        "tag": "proxy3"
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "day24.ir",
-          "port": 443,
-          "method": "xchacha20-ietf-poly1305",
-          "password": "0bbb4af7e87d0d20bd60f1c537c213a4"
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        },
-        "tag": "proxy4"
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "mehrnews.com",
-          "port": 443,
-          "method": "chacha20-ietf-poly1305",
-          "password": "4c4aa314de8bad72b4ad6f24a690fd7c"
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        },
-        "tag": "proxy5"
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "flightio.com",
-          "port": 443,
-          "method": "aes-256-gcm",
-          "password": "9fad478988dd57a505b618af1cddd159"
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        },
-        "tag": "proxy6"
-      },
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "address": "isignal.ir",
-          "port": 443,
-          "method": "xchacha20-ietf-poly1305",
-          "password": "464f876ed7e44d3678648b717b6136dc"
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "security": "none",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        },
-        "tag": "proxy7"
-      },
-      {
-        "protocol": "freedom",
-        "tag": "direct",
-        "streamSettings": {
-          "network": "tcp",
-          "sockopt": {
-            "domainStrategy": "UseIP"
-          }
-        }
-      },
-      {
-        "protocol": "blackhole",
-        "tag": "block",
-        "settings": {}
-      }
-    ],
-    "log": {
-      "loglevel": "warning"
-    },
-    "remarks": "🇳🇱 Netherlands #91405 KD Fast ⚡️ (for Iran)",
+    "remarks": "🇳🇱 Netherlands #70728 KD Fast ⚡️ (for Iran)",
     "policy": {
       "levels": {
         "8": {
@@ -28809,7 +27009,367 @@
     "log": {
       "loglevel": "warning"
     },
-    "remarks": "🇳🇱 Netherlands #32662 KD Fast ⚡️ (for Iran)",
+    "remarks": "🇳🇱 Netherlands #26828 KD Fast ⚡️ (for Iran)",
+    "policy": {
+      "levels": {
+        "8": {
+          "connIdle": 300,
+          "downlinkOnly": 1,
+          "handshake": 4,
+          "uplinkOnly": 1
+        }
+      }
+    },
+    "routing": {
+      "domainStrategy": "IPIfNonMatch",
+      "balancers": [
+        {
+          "tag": "proxy-balancer",
+          "selector": [
+            "proxy-"
+          ],
+          "strategy": {
+            "type": "leastLoad",
+            "settings": {
+              "expected": 2,
+              "maxRTT": "8s",
+              "tolerance": 0.5
+            }
+          },
+          "fallbackTag": "proxy-1"
+        }
+      ],
+      "rules": [
+        {
+          "type": "field",
+          "network": "udp",
+          "port": "443",
+          "outboundTag": "block"
+        },
+        {
+          "type": "field",
+          "ip": [
+            "geoip:private"
+          ],
+          "outboundTag": "direct"
+        },
+        {
+          "type": "field",
+          "domain": [
+            "geosite:private"
+          ],
+          "outboundTag": "direct"
+        },
+        {
+          "type": "field",
+          "domain": [
+            "geosite:category-ads-all"
+          ],
+          "outboundTag": "block"
+        },
+        {
+          "type": "field",
+          "domain": [
+            "geosite:category-ir",
+            "domain:ir"
+          ],
+          "outboundTag": "direct"
+        },
+        {
+          "type": "field",
+          "ip": [
+            "geoip:ir"
+          ],
+          "outboundTag": "direct"
+        },
+        {
+          "type": "field",
+          "domain": [
+            "geosite:category-ru"
+          ],
+          "balancerTag": "proxy-balancer"
+        },
+        {
+          "type": "field",
+          "ip": [
+            "geoip:ru"
+          ],
+          "balancerTag": "proxy-balancer"
+        },
+        {
+          "type": "field",
+          "domain": [
+            "geosite:cn"
+          ],
+          "balancerTag": "proxy-balancer"
+        },
+        {
+          "type": "field",
+          "ip": [
+            "geoip:cn"
+          ],
+          "balancerTag": "proxy-balancer"
+        },
+        {
+          "type": "field",
+          "inboundTag": [
+            "domestic-dns_0_0",
+            "domestic-dns_2_0"
+          ],
+          "outboundTag": "direct"
+        },
+        {
+          "type": "field",
+          "inboundTag": [
+            "dns-module"
+          ],
+          "balancerTag": "proxy-balancer"
+        },
+        {
+          "type": "field",
+          "network": "tcp,udp",
+          "balancerTag": "proxy-balancer"
+        }
+      ]
+    },
+    "burstObservatory": {
+      "subjectSelector": [
+        "proxy-"
+      ],
+      "pingConfig": {
+        "destination": "https://connectivitycheck.gstatic.com/generate_204",
+        "interval": "30s",
+        "sampling": 3,
+        "timeout": "8s",
+        "httpMethod": "HEAD"
+      }
+    }
+  },
+  {
+    "dns": {
+      "disableCache": false,
+      "hosts": {
+        "domain:googleapis.cn": "googleapis.com",
+        "dns.alidns.com": [
+          "223.5.5.5",
+          "223.6.6.6",
+          "2400:3200::1",
+          "2400:3200:baba::1"
+        ],
+        "dns.cloudflare.com": [
+          "162.159.61.8",
+          "172.64.41.8",
+          "2a06:98c1:52::8",
+          "2803:f800:53::8"
+        ],
+        "cloudflare-dns.com": [
+          "104.16.248.249",
+          "104.16.249.249",
+          "2606:4700::6810:f8f9",
+          "2606:4700::6810:f9f9"
+        ],
+        "dns.google": [
+          "8.8.8.8",
+          "8.8.4.4",
+          "2001:4860:4860::8888",
+          "2001:4860:4860::8844"
+        ],
+        "dns.quad9.net": [
+          "9.9.9.9",
+          "149.112.112.112",
+          "2620:fe::fe",
+          "2620:fe::9"
+        ],
+        "one.one.one.one": [
+          "1.1.1.1",
+          "1.0.0.1",
+          "2606:4700:4700::1111",
+          "2606:4700:4700::1001"
+        ],
+        "downloadly.ir": "89.144.6.21",
+        "afranet.com": "89.144.38.129",
+        "radioiran.ir": "157.254.232.100",
+        "mobinnet.ir": "89.144.38.109",
+        "soft98.ir": "5.230.231.66",
+        "sinabank.ir": "89.144.11.2",
+        "snapp.market": "89.144.38.137"
+      },
+      "queryStrategy": "UseIPv4",
+      "servers": [
+        {
+          "address": "https://cloudflare-dns.com/dns-query"
+        },
+        {
+          "address": "https://dns.google/dns-query"
+        },
+        {
+          "address": "https://dns.quad9.net/dns-query"
+        }
+      ],
+      "tag": "dns-module"
+    },
+    "inbounds": [
+      {
+        "listen": "127.0.0.1",
+        "port": 10808,
+        "protocol": "socks",
+        "tag": "socks",
+        "settings": {
+          "auth": "noauth",
+          "udp": true,
+          "userLevel": 8
+        },
+        "sniffing": {
+          "destOverride": [
+            "http",
+            "tls",
+            "quic"
+          ],
+          "enabled": true,
+          "routeOnly": false
+        }
+      }
+    ],
+    "outbounds": [
+      {
+        "protocol": "shadowsocks",
+        "settings": {
+          "address": "downloadly.ir",
+          "port": 443,
+          "method": "xchacha20-ietf-poly1305",
+          "password": "0bbb4af7e87d0d20bd60f1c537c213a4"
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "none",
+          "sockopt": {
+            "domainStrategy": "UseIP"
+          }
+        },
+        "tag": "proxy1"
+      },
+      {
+        "protocol": "shadowsocks",
+        "settings": {
+          "address": "afranet.com",
+          "port": 443,
+          "method": "chacha20-ietf-poly1305",
+          "password": "4c4aa314de8bad72b4ad6f24a690fd7c"
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "none",
+          "sockopt": {
+            "domainStrategy": "UseIP"
+          }
+        },
+        "tag": "proxy2"
+      },
+      {
+        "protocol": "shadowsocks",
+        "settings": {
+          "address": "radioiran.ir",
+          "port": 443,
+          "method": "xchacha20-ietf-poly1305",
+          "password": "464f876ed7e44d3678648b717b6136dc"
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "none",
+          "sockopt": {
+            "domainStrategy": "UseIP"
+          }
+        },
+        "tag": "proxy3"
+      },
+      {
+        "protocol": "shadowsocks",
+        "settings": {
+          "address": "mobinnet.ir",
+          "port": 443,
+          "method": "aes-256-gcm",
+          "password": "9fad478988dd57a505b618af1cddd159"
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "none",
+          "sockopt": {
+            "domainStrategy": "UseIP"
+          }
+        },
+        "tag": "proxy4"
+      },
+      {
+        "protocol": "shadowsocks",
+        "settings": {
+          "address": "soft98.ir",
+          "port": 443,
+          "method": "xchacha20-ietf-poly1305",
+          "password": "a3039eafe83ce1b06a57100638e3dbd4"
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "none",
+          "sockopt": {
+            "domainStrategy": "UseIP"
+          }
+        },
+        "tag": "proxy5"
+      },
+      {
+        "protocol": "shadowsocks",
+        "settings": {
+          "address": "sinabank.ir",
+          "port": 443,
+          "method": "xchacha20-ietf-poly1305",
+          "password": "e2bb7f384bd50e9bbb307bb8ab9508bc"
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "none",
+          "sockopt": {
+            "domainStrategy": "UseIP"
+          }
+        },
+        "tag": "proxy6"
+      },
+      {
+        "protocol": "shadowsocks",
+        "settings": {
+          "address": "snapp.market",
+          "port": 443,
+          "method": "chacha20-ietf-poly1305",
+          "password": "7ae437acd1a7a110d3c7b5a6c2b3563b"
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "none",
+          "sockopt": {
+            "domainStrategy": "UseIP"
+          }
+        },
+        "tag": "proxy7"
+      },
+      {
+        "protocol": "freedom",
+        "tag": "direct",
+        "streamSettings": {
+          "network": "tcp",
+          "sockopt": {
+            "domainStrategy": "UseIP"
+          }
+        }
+      },
+      {
+        "protocol": "blackhole",
+        "tag": "block",
+        "settings": {}
+      }
+    ],
+    "log": {
+      "loglevel": "warning"
+    },
+    "remarks": "🇳🇱 Netherlands #80998 KD Fast ⚡️ (for Iran)",
     "policy": {
       "levels": {
         "8": {
