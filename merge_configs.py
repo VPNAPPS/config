@@ -1,4 +1,4 @@
-"""Merge the per-source configs into the final config.json / configs.json.
+"""Publish standalone proxies in configs-new.json before the legacy merge.
 
 Each source folder (see ``SOURCE_FOLDERS``) produces a list of "config" objects
 (one per country) whose ``outbounds`` hold the proxy entries. This script:
@@ -24,6 +24,7 @@ CANDIDATE_FILES = ["configs.json", "config.json"]
 FASTEST_REMARKS = "⚡️ Fastest Location"
 FASTEST_CONFIG_FILE = "config.json"
 ALL_CONFIGS_FILE = "configs.json"
+INDIVIDUAL_CONFIGS_FILE = "configs-new.json"
 
 # The Android client passes the chosen config to its VPN service through a Binder
 # transaction, which has a hard ~1 MB limit (TransactionTooLargeException). Each
@@ -220,24 +221,56 @@ def write_json(path, data):
         json.dump(data, f, ensure_ascii=False, indent=2)
 
 
-def load_iran_sources(folders):
-    """Load configs from Iran sources."""
-    configs = []
-    for folder in folders:
-        data = load_source(folder)
-        if data is None:
-            continue
-        if isinstance(data, list):
-            configs.extend(data)
-        elif isinstance(data, dict):
-            configs.append(data)
-        else:
-            print(f"Unsupported data type in {folder}: {type(data)}")
-    return configs
+def individual_configs(configs):
+    """Split uncapped source configs, keeping the first copy of each proxy."""
+    result = []
+    seen = set()
+    for config in configs:
+        # Source labels may append a server number and provider after '#'.
+        country = config.get("remarks", "").partition("#")[0].strip() or "🏳️ Unknown"
+        # Some providers use custom tags such as axel-135 for their proxy.
+        proxies = []
+        helpers = []
+        for outbound in config.get("outbounds", []):
+            if outbound.get("protocol") in {"freedom", "blackhole", "dns", "loopback"}:
+                helpers.append(outbound)
+            else:
+                proxies.append(outbound)
+        proxy_tags = {p["tag"] for p in proxies if "tag" in p}
+
+        for outbound in proxies:
+            proxy = dict(outbound, tag="proxy")
+            fingerprint = json.dumps(proxy, sort_keys=True)
+            if fingerprint in seen:
+                continue
+            seen.add(fingerprint)
+
+            single = {k: v for k, v in config.items()
+                      if k not in {"outbounds", "observatory", "burstObservatory"}}
+            single["remarks"] = f"{country} {len(result) + 1}"
+            single["outbounds"] = [proxy, *helpers]
+            if "routing" in single:
+                routing = single["routing"] = copy.deepcopy(config["routing"])
+                routing.pop("balancers", None)
+                for rule in routing.get("rules", []):
+                    if "balancerTag" in rule or rule.get("outboundTag") in proxy_tags:
+                        rule.pop("balancerTag", None)
+                        rule["outboundTag"] = "proxy"
+            result.append(single)
+    return result
 
 
 def main():
     configs = load_all_sources(SOURCE_FOLDERS)
+    iran_configs = load_all_sources(IRAN_SOURCE_FOLDERS)
+    handsjson = load_all_sources(["hand-json"])
+    # Split before legacy processing caps the proxy lists and renames entries.
+    singles = individual_configs(handsjson + iran_configs + configs)
+    write_json(INDIVIDUAL_CONFIGS_FILE, singles)
+    print(f"Wrote {len(singles)} individual configs to {INDIVIDUAL_CONFIGS_FILE}")
+
+    # Legacy clients receive both the original and relabeled Iran configs.
+    original_iran_configs = copy.deepcopy(iran_configs)
     configs = merge_by_remarks(configs)
 
     # Build the Fastest Location config from the full de-duplicated proxy pool.
@@ -257,7 +290,6 @@ def main():
         cap_config_proxies(config)
 
     # Load and process Iran configs
-    iran_configs = load_iran_sources(IRAN_SOURCE_FOLDERS)
     if iran_configs:
         # Track duplicate remarks to add #number separator
         iran_remarks_count = defaultdict(int)
@@ -282,19 +314,7 @@ def main():
     write_json(FASTEST_CONFIG_FILE, fastest_config)
     print(f"Final merged config written to {FASTEST_CONFIG_FILE}")
 
-    with open("hand-json/configs.json", "r", encoding="utf-8") as f:
-        handsjson = json.load(f)
-
-    with open("lan/configs.json", "r", encoding="utf-8") as f:
-        lanjson = json.load(f)
-    
-    with open("kid/configs.json", "r", encoding="utf-8") as f:
-        kidjson = json.load(f)
-
-    with open("clov/configs.json", "r", encoding="utf-8") as f:
-        clovjson = json.load(f)
-      
-    configs =  handsjson + lanjson + kidjson + configs
+    configs = handsjson + original_iran_configs + configs
 
     write_json(ALL_CONFIGS_FILE, configs)
     print(f"Merged config written to {ALL_CONFIGS_FILE}")
