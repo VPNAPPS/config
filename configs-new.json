@@ -29,10 +29,10 @@
         "settings": {
           "servers": [
             {
-              "address": "63.35.226.11",
+              "address": "8.209.90.85",
               "port": 443,
               "method": "2022-blake3-chacha20-poly1305",
-              "password": "hxmlqpmTqbM5HRadoEILwPdVcYHP3VZjef/KxIkbdvM="
+              "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y="
             }
           ]
         }
@@ -69,10 +69,10 @@
         "settings": {
           "servers": [
             {
-              "address": "18.130.82.82",
+              "address": "63.35.226.11",
               "port": 443,
               "method": "2022-blake3-chacha20-poly1305",
-              "password": "Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4="
+              "password": "hxmlqpmTqbM5HRadoEILwPdVcYHP3VZjef/KxIkbdvM="
             }
           ]
         }
@@ -109,10 +109,10 @@
         "settings": {
           "servers": [
             {
-              "address": "8.209.90.85",
+              "address": "18.130.82.82",
               "port": 443,
               "method": "2022-blake3-chacha20-poly1305",
-              "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y="
+              "password": "Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4="
             }
           ]
         }
@@ -280,11 +280,19 @@
     "dns": {
       "disableCache": true,
       "disableFallbackIfMatch": true,
+      "queryStrategy": "UseIPv4",
       "servers": [
         {
           "address": "https://ir-dns.goldenstart.info/dns-query"
+        },
+        {
+          "address": "https://cloudflare-dns.com/dns-query"
+        },
+        {
+          "address": "https://dns.google/dns-query"
         }
-      ]
+      ],
+      "tag": "dns-module"
     },
     "inbounds": [
       {
@@ -294,13 +302,55 @@
         "settings": {
           "auth": "noauth",
           "udp": true
-        }
+        },
+        "sniffing": {
+          "destOverride": [
+            "http",
+            "tls",
+            "quic"
+          ],
+          "enabled": true,
+          "routeOnly": false
+        },
+        "tag": "socks"
       }
     ],
     "log": {
       "loglevel": "warning"
     },
     "remarks": "🇳🇱 Netherlands 6",
+    "routing": {
+      "domainStrategy": "AsIs",
+      "rules": [
+        {
+          "network": "udp",
+          "outboundTag": "block-quic-over-tcp-only",
+          "port": "443",
+          "type": "field"
+        },
+        {
+          "domain": [
+            "full:ir-dns.goldenstart.info"
+          ],
+          "inboundTag": [
+            "bootstrap-iran-https"
+          ],
+          "network": "tcp",
+          "outboundTag": "private-arvan-doh",
+          "port": "443",
+          "type": "field"
+        },
+        {
+          "inboundTag": [
+            "socks"
+          ],
+          "network": "tcp,udp",
+          "outboundTag": "client-dns",
+          "port": "53",
+          "type": "field"
+        }
+      ]
+    },
     "outbounds": [
       {
         "mux": {
@@ -312,17 +362,41 @@
             {
               "address": "b89644c0fb2441f4aa70.delivery.node.test",
               "method": "chacha20-ietf-poly1305",
-              "password": "kiop7RNKm-AFt8SHDKLY8ZpIwGdcTzPHsMhG8EeJaJQ",
+              "password": "QgW_eyScvKIYscYIo8i6Usb7mOP7t2KR954MajeIxHA",
               "port": 1443
             }
           ]
         },
         "streamSettings": {
           "sockopt": {
-            "domainStrategy": "ForceIPv4"
+            "domainStrategy": "ForceIPv4",
+            "tcpKeepAliveIdle": 30,
+            "tcpKeepAliveInterval": 15
           }
         },
         "tag": "proxy"
+      },
+      {
+        "protocol": "freedom",
+        "settings": {
+          "redirect": "188.121.104.106:443"
+        },
+        "tag": "private-arvan-doh"
+      },
+      {
+        "protocol": "freedom",
+        "settings": {},
+        "tag": "direct"
+      },
+      {
+        "protocol": "dns",
+        "settings": {},
+        "tag": "client-dns"
+      },
+      {
+        "protocol": "blackhole",
+        "settings": {},
+        "tag": "block-quic-over-tcp-only"
       }
     ]
   },

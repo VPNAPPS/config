@@ -1,86 +1,6 @@
 [
   {
-    "remarks": "🇩🇪 Germany #905648 LN Fast ⚡",
-    "log": {
-      "loglevel": "warning"
-    },
-    "dns": {
-      "servers": [
-        "8.8.8.8",
-        "1.1.1.1"
-      ]
-    },
-    "inbounds": [
-      {
-        "tag": "socks-in",
-        "listen": "127.0.0.1",
-        "port": 10808,
-        "protocol": "socks",
-        "settings": {
-          "auth": "noauth",
-          "udp": true
-        }
-      }
-    ],
-    "outbounds": [
-      {
-        "tag": "proxy",
-        "protocol": "shadowsocks",
-        "settings": {
-          "servers": [
-            {
-              "address": "63.35.226.11",
-              "port": 443,
-              "method": "2022-blake3-chacha20-poly1305",
-              "password": "hxmlqpmTqbM5HRadoEILwPdVcYHP3VZjef/KxIkbdvM="
-            }
-          ]
-        }
-      }
-    ]
-  },
-  {
-    "remarks": "🇩🇪 Germany #523975 LN Fast ⚡",
-    "log": {
-      "loglevel": "warning"
-    },
-    "dns": {
-      "servers": [
-        "8.8.8.8",
-        "1.1.1.1"
-      ]
-    },
-    "inbounds": [
-      {
-        "tag": "socks-in",
-        "listen": "127.0.0.1",
-        "port": 10808,
-        "protocol": "socks",
-        "settings": {
-          "auth": "noauth",
-          "udp": true
-        }
-      }
-    ],
-    "outbounds": [
-      {
-        "tag": "proxy",
-        "protocol": "shadowsocks",
-        "settings": {
-          "servers": [
-            {
-              "address": "18.130.82.82",
-              "port": 443,
-              "method": "2022-blake3-chacha20-poly1305",
-              "password": "Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4="
-            }
-          ]
-        }
-      }
-    ]
-  },
-  {
-    "remarks": "🇩🇪 Germany #547942 LN Fast ⚡",
+    "remarks": "🇩🇪 Germany #517582 LN Fast ⚡",
     "log": {
       "loglevel": "warning"
     },
@@ -120,7 +40,87 @@
     ]
   },
   {
-    "remarks": "🇩🇪 Germany #244367 LN Fast ⚡",
+    "remarks": "🇩🇪 Germany #911333 LN Fast ⚡",
+    "log": {
+      "loglevel": "warning"
+    },
+    "dns": {
+      "servers": [
+        "8.8.8.8",
+        "1.1.1.1"
+      ]
+    },
+    "inbounds": [
+      {
+        "tag": "socks-in",
+        "listen": "127.0.0.1",
+        "port": 10808,
+        "protocol": "socks",
+        "settings": {
+          "auth": "noauth",
+          "udp": true
+        }
+      }
+    ],
+    "outbounds": [
+      {
+        "tag": "proxy",
+        "protocol": "shadowsocks",
+        "settings": {
+          "servers": [
+            {
+              "address": "63.35.226.11",
+              "port": 443,
+              "method": "2022-blake3-chacha20-poly1305",
+              "password": "hxmlqpmTqbM5HRadoEILwPdVcYHP3VZjef/KxIkbdvM="
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "remarks": "🇩🇪 Germany #172824 LN Fast ⚡",
+    "log": {
+      "loglevel": "warning"
+    },
+    "dns": {
+      "servers": [
+        "8.8.8.8",
+        "1.1.1.1"
+      ]
+    },
+    "inbounds": [
+      {
+        "tag": "socks-in",
+        "listen": "127.0.0.1",
+        "port": 10808,
+        "protocol": "socks",
+        "settings": {
+          "auth": "noauth",
+          "udp": true
+        }
+      }
+    ],
+    "outbounds": [
+      {
+        "tag": "proxy",
+        "protocol": "shadowsocks",
+        "settings": {
+          "servers": [
+            {
+              "address": "18.130.82.82",
+              "port": 443,
+              "method": "2022-blake3-chacha20-poly1305",
+              "password": "Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4="
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "remarks": "🇩🇪 Germany #452809 LN Fast ⚡",
     "log": {
       "loglevel": "warning"
     },
@@ -243,7 +243,7 @@
         "tag": "block-quic-over-tcp-only"
       }
     ],
-    "remarks": "🇳🇱 Netherlands #96411 KD Fast ⚡️",
+    "remarks": "🇳🇱 Netherlands #22604 KD Fast ⚡️",
     "routing": {
       "rules": [
         {
@@ -280,11 +280,19 @@
     "dns": {
       "disableCache": true,
       "disableFallbackIfMatch": true,
+      "queryStrategy": "UseIPv4",
       "servers": [
         {
           "address": "https://ir-dns.goldenstart.info/dns-query"
+        },
+        {
+          "address": "https://cloudflare-dns.com/dns-query"
+        },
+        {
+          "address": "https://dns.google/dns-query"
         }
-      ]
+      ],
+      "tag": "dns-module"
     },
     "inbounds": [
       {
@@ -294,7 +302,17 @@
         "settings": {
           "auth": "noauth",
           "udp": true
-        }
+        },
+        "sniffing": {
+          "destOverride": [
+            "http",
+            "tls",
+            "quic"
+          ],
+          "enabled": true,
+          "routeOnly": false
+        },
+        "tag": "socks"
       }
     ],
     "log": {
@@ -311,20 +329,76 @@
             {
               "address": "b89644c0fb2441f4aa70.delivery.node.test",
               "method": "chacha20-ietf-poly1305",
-              "password": "kiop7RNKm-AFt8SHDKLY8ZpIwGdcTzPHsMhG8EeJaJQ",
+              "password": "QgW_eyScvKIYscYIo8i6Usb7mOP7t2KR954MajeIxHA",
               "port": 1443
             }
           ]
         },
         "streamSettings": {
           "sockopt": {
-            "domainStrategy": "ForceIPv4"
+            "domainStrategy": "ForceIPv4",
+            "tcpKeepAliveIdle": 30,
+            "tcpKeepAliveInterval": 15
           }
         },
-        "tag": "edge-name"
+        "tag": "proxy"
+      },
+      {
+        "protocol": "freedom",
+        "settings": {
+          "redirect": "188.121.104.106:443"
+        },
+        "tag": "private-arvan-doh"
+      },
+      {
+        "protocol": "freedom",
+        "settings": {},
+        "tag": "direct"
+      },
+      {
+        "protocol": "dns",
+        "settings": {},
+        "tag": "client-dns"
+      },
+      {
+        "protocol": "blackhole",
+        "settings": {},
+        "tag": "block-quic-over-tcp-only"
       }
     ],
-    "remarks": "🇳🇱 Netherlands #28344 KD Fast ⚡️"
+    "remarks": "🇳🇱 Netherlands #53359 KD Fast ⚡️",
+    "routing": {
+      "domainStrategy": "AsIs",
+      "rules": [
+        {
+          "network": "udp",
+          "outboundTag": "block-quic-over-tcp-only",
+          "port": "443",
+          "type": "field"
+        },
+        {
+          "domain": [
+            "full:ir-dns.goldenstart.info"
+          ],
+          "inboundTag": [
+            "bootstrap-iran-https"
+          ],
+          "network": "tcp",
+          "outboundTag": "private-arvan-doh",
+          "port": "443",
+          "type": "field"
+        },
+        {
+          "inboundTag": [
+            "socks"
+          ],
+          "network": "tcp,udp",
+          "outboundTag": "client-dns",
+          "port": "53",
+          "type": "field"
+        }
+      ]
+    }
   },
   {
     "log": {
@@ -65974,87 +66048,7 @@
     "remarks": "🇿🇦 South Africa"
   },
   {
-    "remarks": "🇩🇪 Germany #905648 LN Fast ⚡ (for Iran)",
-    "log": {
-      "loglevel": "warning"
-    },
-    "dns": {
-      "servers": [
-        "8.8.8.8",
-        "1.1.1.1"
-      ]
-    },
-    "inbounds": [
-      {
-        "tag": "socks-in",
-        "listen": "127.0.0.1",
-        "port": 10808,
-        "protocol": "socks",
-        "settings": {
-          "auth": "noauth",
-          "udp": true
-        }
-      }
-    ],
-    "outbounds": [
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "servers": [
-            {
-              "address": "63.35.226.11",
-              "port": 443,
-              "method": "2022-blake3-chacha20-poly1305",
-              "password": "hxmlqpmTqbM5HRadoEILwPdVcYHP3VZjef/KxIkbdvM="
-            }
-          ]
-        },
-        "tag": "proxy1"
-      }
-    ]
-  },
-  {
-    "remarks": "🇩🇪 Germany #523975 LN Fast ⚡ (for Iran)",
-    "log": {
-      "loglevel": "warning"
-    },
-    "dns": {
-      "servers": [
-        "8.8.8.8",
-        "1.1.1.1"
-      ]
-    },
-    "inbounds": [
-      {
-        "tag": "socks-in",
-        "listen": "127.0.0.1",
-        "port": 10808,
-        "protocol": "socks",
-        "settings": {
-          "auth": "noauth",
-          "udp": true
-        }
-      }
-    ],
-    "outbounds": [
-      {
-        "protocol": "shadowsocks",
-        "settings": {
-          "servers": [
-            {
-              "address": "18.130.82.82",
-              "port": 443,
-              "method": "2022-blake3-chacha20-poly1305",
-              "password": "Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4="
-            }
-          ]
-        },
-        "tag": "proxy1"
-      }
-    ]
-  },
-  {
-    "remarks": "🇩🇪 Germany #547942 LN Fast ⚡ (for Iran)",
+    "remarks": "🇩🇪 Germany #517582 LN Fast ⚡ (for Iran)",
     "log": {
       "loglevel": "warning"
     },
@@ -66094,7 +66088,87 @@
     ]
   },
   {
-    "remarks": "🇩🇪 Germany #244367 LN Fast ⚡ (for Iran)",
+    "remarks": "🇩🇪 Germany #911333 LN Fast ⚡ (for Iran)",
+    "log": {
+      "loglevel": "warning"
+    },
+    "dns": {
+      "servers": [
+        "8.8.8.8",
+        "1.1.1.1"
+      ]
+    },
+    "inbounds": [
+      {
+        "tag": "socks-in",
+        "listen": "127.0.0.1",
+        "port": 10808,
+        "protocol": "socks",
+        "settings": {
+          "auth": "noauth",
+          "udp": true
+        }
+      }
+    ],
+    "outbounds": [
+      {
+        "protocol": "shadowsocks",
+        "settings": {
+          "servers": [
+            {
+              "address": "63.35.226.11",
+              "port": 443,
+              "method": "2022-blake3-chacha20-poly1305",
+              "password": "hxmlqpmTqbM5HRadoEILwPdVcYHP3VZjef/KxIkbdvM="
+            }
+          ]
+        },
+        "tag": "proxy1"
+      }
+    ]
+  },
+  {
+    "remarks": "🇩🇪 Germany #172824 LN Fast ⚡ (for Iran)",
+    "log": {
+      "loglevel": "warning"
+    },
+    "dns": {
+      "servers": [
+        "8.8.8.8",
+        "1.1.1.1"
+      ]
+    },
+    "inbounds": [
+      {
+        "tag": "socks-in",
+        "listen": "127.0.0.1",
+        "port": 10808,
+        "protocol": "socks",
+        "settings": {
+          "auth": "noauth",
+          "udp": true
+        }
+      }
+    ],
+    "outbounds": [
+      {
+        "protocol": "shadowsocks",
+        "settings": {
+          "servers": [
+            {
+              "address": "18.130.82.82",
+              "port": 443,
+              "method": "2022-blake3-chacha20-poly1305",
+              "password": "Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4="
+            }
+          ]
+        },
+        "tag": "proxy1"
+      }
+    ]
+  },
+  {
+    "remarks": "🇩🇪 Germany #452809 LN Fast ⚡ (for Iran)",
     "log": {
       "loglevel": "warning"
     },
@@ -66217,7 +66291,7 @@
         "tag": "block-quic-over-tcp-only"
       }
     ],
-    "remarks": "🇳🇱 Netherlands #96411 KD Fast ⚡️ (for Iran)",
+    "remarks": "🇳🇱 Netherlands #22604 KD Fast ⚡️ (for Iran)",
     "routing": {
       "rules": [
         {
@@ -66254,11 +66328,19 @@
     "dns": {
       "disableCache": true,
       "disableFallbackIfMatch": true,
+      "queryStrategy": "UseIPv4",
       "servers": [
         {
           "address": "https://ir-dns.goldenstart.info/dns-query"
+        },
+        {
+          "address": "https://cloudflare-dns.com/dns-query"
+        },
+        {
+          "address": "https://dns.google/dns-query"
         }
-      ]
+      ],
+      "tag": "dns-module"
     },
     "inbounds": [
       {
@@ -66268,7 +66350,17 @@
         "settings": {
           "auth": "noauth",
           "udp": true
-        }
+        },
+        "sniffing": {
+          "destOverride": [
+            "http",
+            "tls",
+            "quic"
+          ],
+          "enabled": true,
+          "routeOnly": false
+        },
+        "tag": "socks"
       }
     ],
     "log": {
@@ -66285,19 +66377,75 @@
             {
               "address": "b89644c0fb2441f4aa70.delivery.node.test",
               "method": "chacha20-ietf-poly1305",
-              "password": "kiop7RNKm-AFt8SHDKLY8ZpIwGdcTzPHsMhG8EeJaJQ",
+              "password": "QgW_eyScvKIYscYIo8i6Usb7mOP7t2KR954MajeIxHA",
               "port": 1443
             }
           ]
         },
         "streamSettings": {
           "sockopt": {
-            "domainStrategy": "ForceIPv4"
+            "domainStrategy": "ForceIPv4",
+            "tcpKeepAliveIdle": 30,
+            "tcpKeepAliveInterval": 15
           }
         },
-        "tag": "edge-name"
+        "tag": "proxy1"
+      },
+      {
+        "protocol": "freedom",
+        "settings": {
+          "redirect": "188.121.104.106:443"
+        },
+        "tag": "private-arvan-doh"
+      },
+      {
+        "protocol": "freedom",
+        "settings": {},
+        "tag": "direct"
+      },
+      {
+        "protocol": "dns",
+        "settings": {},
+        "tag": "client-dns"
+      },
+      {
+        "protocol": "blackhole",
+        "settings": {},
+        "tag": "block-quic-over-tcp-only"
       }
     ],
-    "remarks": "🇳🇱 Netherlands #28344 KD Fast ⚡️ (for Iran)"
+    "remarks": "🇳🇱 Netherlands #53359 KD Fast ⚡️ (for Iran)",
+    "routing": {
+      "domainStrategy": "AsIs",
+      "rules": [
+        {
+          "network": "udp",
+          "outboundTag": "block-quic-over-tcp-only",
+          "port": "443",
+          "type": "field"
+        },
+        {
+          "domain": [
+            "full:ir-dns.goldenstart.info"
+          ],
+          "inboundTag": [
+            "bootstrap-iran-https"
+          ],
+          "network": "tcp",
+          "outboundTag": "private-arvan-doh",
+          "port": "443",
+          "type": "field"
+        },
+        {
+          "inboundTag": [
+            "socks"
+          ],
+          "network": "tcp,udp",
+          "outboundTag": "client-dns",
+          "port": "53",
+          "type": "field"
+        }
+      ]
+    }
   }
 ]
