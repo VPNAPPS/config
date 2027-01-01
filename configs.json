@@ -1,6 +1,6 @@
 [
   {
-    "remarks": "🇩🇪 Germany #442652 LN Fast ⚡",
+    "remarks": "🇩🇪 Germany #780995 LN Fast ⚡",
     "log": {
       "loglevel": "warning"
     },
@@ -29,7 +29,7 @@
         "settings": {
           "servers": [
             {
-              "address": "47.245.170.249",
+              "address": "52.59.87.205",
               "port": 443,
               "method": "2022-blake3-chacha20-poly1305",
               "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y="
@@ -40,7 +40,7 @@
     ]
   },
   {
-    "remarks": "🇩🇪 Germany #448254 LN Fast ⚡",
+    "remarks": "🇩🇪 Germany #584871 LN Fast ⚡",
     "log": {
       "loglevel": "warning"
     },
@@ -80,7 +80,7 @@
     ]
   },
   {
-    "remarks": "🇩🇪 Germany #104247 LN Fast ⚡",
+    "remarks": "🇩🇪 Germany #272776 LN Fast ⚡",
     "log": {
       "loglevel": "warning"
     },
@@ -120,7 +120,7 @@
     ]
   },
   {
-    "remarks": "🇩🇪 Germany #537947 LN Fast ⚡",
+    "remarks": "🇩🇪 Germany #399148 LN Fast ⚡",
     "log": {
       "loglevel": "warning"
     },
@@ -206,24 +206,33 @@
         "mux": {
           "enabled": false
         },
-        "protocol": "shadowsocks",
+        "protocol": "vless",
         "settings": {
-          "servers": [
+          "vnext": [
             {
               "address": "dd60939a5d2196ca8064.delivery.node.test",
-              "method": "chacha20-ietf-poly1305",
-              "password": "35wtMuyXMndPwYov07_upca4JR6uX0nP",
-              "port": 2443
+              "port": 443,
+              "users": [
+                {
+                  "encryption": "none",
+                  "flow": "",
+                  "id": "ea60cc57-7bbb-49eb-9ff6-770be6ecd66d"
+                }
+              ]
             }
           ]
         },
         "streamSettings": {
           "network": "tcp",
-          "security": "none",
+          "security": "tls",
           "sockopt": {
             "domainStrategy": "ForceIPv4",
             "tcpKeepAliveIdle": 30,
             "tcpKeepAliveInterval": 15
+          },
+          "tlsSettings": {
+            "fingerprint": "firefox",
+            "serverName": "media11139cff.juivert.ir"
           }
         },
         "tag": "proxy"
@@ -251,7 +260,7 @@
         "tag": "block-quic-over-tcp-only"
       }
     ],
-    "remarks": "🇳🇱 Netherlands #19013 KD Fast ⚡️",
+    "remarks": "🇳🇱 Netherlands #73435 KD Fast ⚡️",
     "routing": {
       "domainStrategy": "AsIs",
       "rules": [
@@ -270,6 +279,121 @@
           ],
           "network": "tcp",
           "outboundTag": "private-arvan-doh",
+          "port": "443",
+          "type": "field"
+        },
+        {
+          "inboundTag": [
+            "socks"
+          ],
+          "network": "tcp,udp",
+          "outboundTag": "client-dns",
+          "port": "53",
+          "type": "field"
+        }
+      ]
+    }
+  },
+  {
+    "dns": {
+      "disableCache": true,
+      "disableFallbackIfMatch": true,
+      "queryStrategy": "UseIPv4",
+      "servers": [
+        {
+          "address": "https://cloudflare-dns.com/dns-query"
+        },
+        {
+          "address": "https://dns.google/dns-query"
+        }
+      ],
+      "tag": "dns-module"
+    },
+    "inbounds": [
+      {
+        "listen": "127.0.0.1",
+        "port": 10808,
+        "protocol": "socks",
+        "settings": {
+          "auth": "noauth",
+          "udp": true
+        },
+        "sniffing": {
+          "destOverride": [
+            "http",
+            "tls",
+            "quic"
+          ],
+          "enabled": true,
+          "routeOnly": false
+        },
+        "tag": "socks"
+      }
+    ],
+    "log": {
+      "loglevel": "warning"
+    },
+    "outbounds": [
+      {
+        "mux": {
+          "enabled": false
+        },
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "153.70.230.2",
+              "port": 4433,
+              "users": [
+                {
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision",
+                  "id": "cbbcf55b-68dc-4a0d-97d4-e50fa9d08a1e"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "realitySettings": {
+            "fingerprint": "firefox",
+            "publicKey": "OtEa6-ZalxucIadAE-t3oClLdRS-pIxSCGDsYpPWjS4",
+            "serverName": "media11139cff.juivert.ir",
+            "shortId": "322ee1a4154b5187"
+          },
+          "security": "reality",
+          "sockopt": {
+            "domainStrategy": "ForceIPv4",
+            "tcpKeepAliveIdle": 30,
+            "tcpKeepAliveInterval": 15
+          }
+        },
+        "tag": "proxy"
+      },
+      {
+        "protocol": "freedom",
+        "settings": {},
+        "tag": "direct"
+      },
+      {
+        "protocol": "dns",
+        "settings": {},
+        "tag": "client-dns"
+      },
+      {
+        "protocol": "blackhole",
+        "settings": {},
+        "tag": "block-quic-over-tcp-only"
+      }
+    ],
+    "remarks": "🇳🇱 Netherlands #15962 KD Fast ⚡️",
+    "routing": {
+      "domainStrategy": "AsIs",
+      "rules": [
+        {
+          "network": "udp",
+          "outboundTag": "block-quic-over-tcp-only",
           "port": "443",
           "type": "field"
         },
@@ -71305,7 +71429,7 @@
     "remarks": "🇿🇦 South Africa"
   },
   {
-    "remarks": "🇩🇪 Germany #442652 LN Fast ⚡ (for Iran)",
+    "remarks": "🇩🇪 Germany #780995 LN Fast ⚡ (for Iran)",
     "log": {
       "loglevel": "warning"
     },
@@ -71333,7 +71457,7 @@
         "settings": {
           "servers": [
             {
-              "address": "47.245.170.249",
+              "address": "52.59.87.205",
               "port": 443,
               "method": "2022-blake3-chacha20-poly1305",
               "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y="
@@ -71345,7 +71469,7 @@
     ]
   },
   {
-    "remarks": "🇩🇪 Germany #448254 LN Fast ⚡ (for Iran)",
+    "remarks": "🇩🇪 Germany #584871 LN Fast ⚡ (for Iran)",
     "log": {
       "loglevel": "warning"
     },
@@ -71385,7 +71509,7 @@
     ]
   },
   {
-    "remarks": "🇩🇪 Germany #104247 LN Fast ⚡ (for Iran)",
+    "remarks": "🇩🇪 Germany #272776 LN Fast ⚡ (for Iran)",
     "log": {
       "loglevel": "warning"
     },
@@ -71425,7 +71549,7 @@
     ]
   },
   {
-    "remarks": "🇩🇪 Germany #537947 LN Fast ⚡ (for Iran)",
+    "remarks": "🇩🇪 Germany #399148 LN Fast ⚡ (for Iran)",
     "log": {
       "loglevel": "warning"
     },
@@ -71511,24 +71635,33 @@
         "mux": {
           "enabled": false
         },
-        "protocol": "shadowsocks",
+        "protocol": "vless",
         "settings": {
-          "servers": [
+          "vnext": [
             {
               "address": "dd60939a5d2196ca8064.delivery.node.test",
-              "method": "chacha20-ietf-poly1305",
-              "password": "35wtMuyXMndPwYov07_upca4JR6uX0nP",
-              "port": 2443
+              "port": 443,
+              "users": [
+                {
+                  "encryption": "none",
+                  "flow": "",
+                  "id": "ea60cc57-7bbb-49eb-9ff6-770be6ecd66d"
+                }
+              ]
             }
           ]
         },
         "streamSettings": {
           "network": "tcp",
-          "security": "none",
+          "security": "tls",
           "sockopt": {
             "domainStrategy": "ForceIPv4",
             "tcpKeepAliveIdle": 30,
             "tcpKeepAliveInterval": 15
+          },
+          "tlsSettings": {
+            "fingerprint": "firefox",
+            "serverName": "media11139cff.juivert.ir"
           }
         },
         "tag": "proxy1"
@@ -71556,7 +71689,7 @@
         "tag": "block-quic-over-tcp-only"
       }
     ],
-    "remarks": "🇳🇱 Netherlands #19013 KD Fast ⚡️ (for Iran)",
+    "remarks": "🇳🇱 Netherlands #73435 KD Fast ⚡️ (for Iran)",
     "routing": {
       "domainStrategy": "AsIs",
       "rules": [
@@ -71575,6 +71708,121 @@
           ],
           "network": "tcp",
           "outboundTag": "private-arvan-doh",
+          "port": "443",
+          "type": "field"
+        },
+        {
+          "inboundTag": [
+            "socks"
+          ],
+          "network": "tcp,udp",
+          "outboundTag": "client-dns",
+          "port": "53",
+          "type": "field"
+        }
+      ]
+    }
+  },
+  {
+    "dns": {
+      "disableCache": true,
+      "disableFallbackIfMatch": true,
+      "queryStrategy": "UseIPv4",
+      "servers": [
+        {
+          "address": "https://cloudflare-dns.com/dns-query"
+        },
+        {
+          "address": "https://dns.google/dns-query"
+        }
+      ],
+      "tag": "dns-module"
+    },
+    "inbounds": [
+      {
+        "listen": "127.0.0.1",
+        "port": 10808,
+        "protocol": "socks",
+        "settings": {
+          "auth": "noauth",
+          "udp": true
+        },
+        "sniffing": {
+          "destOverride": [
+            "http",
+            "tls",
+            "quic"
+          ],
+          "enabled": true,
+          "routeOnly": false
+        },
+        "tag": "socks"
+      }
+    ],
+    "log": {
+      "loglevel": "warning"
+    },
+    "outbounds": [
+      {
+        "mux": {
+          "enabled": false
+        },
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "153.70.230.2",
+              "port": 4433,
+              "users": [
+                {
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision",
+                  "id": "cbbcf55b-68dc-4a0d-97d4-e50fa9d08a1e"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "realitySettings": {
+            "fingerprint": "firefox",
+            "publicKey": "OtEa6-ZalxucIadAE-t3oClLdRS-pIxSCGDsYpPWjS4",
+            "serverName": "media11139cff.juivert.ir",
+            "shortId": "322ee1a4154b5187"
+          },
+          "security": "reality",
+          "sockopt": {
+            "domainStrategy": "ForceIPv4",
+            "tcpKeepAliveIdle": 30,
+            "tcpKeepAliveInterval": 15
+          }
+        },
+        "tag": "proxy1"
+      },
+      {
+        "protocol": "freedom",
+        "settings": {},
+        "tag": "direct"
+      },
+      {
+        "protocol": "dns",
+        "settings": {},
+        "tag": "client-dns"
+      },
+      {
+        "protocol": "blackhole",
+        "settings": {},
+        "tag": "block-quic-over-tcp-only"
+      }
+    ],
+    "remarks": "🇳🇱 Netherlands #15962 KD Fast ⚡️ (for Iran)",
+    "routing": {
+      "domainStrategy": "AsIs",
+      "rules": [
+        {
+          "network": "udp",
+          "outboundTag": "block-quic-over-tcp-only",
           "port": "443",
           "type": "field"
         },
