@@ -29,10 +29,10 @@
         "settings": {
           "servers": [
             {
-              "address": "13.38.15.60",
+              "address": "47.245.141.99",
               "port": 443,
               "method": "2022-blake3-chacha20-poly1305",
-              "password": "+Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg="
+              "password": "qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI="
             }
           ]
         }
@@ -69,10 +69,10 @@
         "settings": {
           "servers": [
             {
-              "address": "47.245.141.99",
+              "address": "13.38.15.60",
               "port": 443,
               "method": "2022-blake3-chacha20-poly1305",
-              "password": "qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI="
+              "password": "+Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg="
             }
           ]
         }
@@ -109,10 +109,10 @@
         "settings": {
           "servers": [
             {
-              "address": "52.49.247.69",
+              "address": "18.134.241.152",
               "port": 443,
               "method": "2022-blake3-chacha20-poly1305",
-              "password": "bTPZDTSiwJBYZ1cmQEDWICZQ3qAhLgmMWIRVPdGiYtg="
+              "password": "Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4="
             }
           ]
         }
@@ -149,10 +149,10 @@
         "settings": {
           "servers": [
             {
-              "address": "18.134.241.152",
+              "address": "52.49.247.69",
               "port": 443,
               "method": "2022-blake3-chacha20-poly1305",
-              "password": "Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4="
+              "password": "bTPZDTSiwJBYZ1cmQEDWICZQ3qAhLgmMWIRVPdGiYtg="
             }
           ]
         }
@@ -388,39 +388,58 @@
     ]
   },
   {
-    "remarks": "🇳🇱 Netherlands 7",
-    "log": {
-      "loglevel": "warning"
+    "aetherCommand": "aether --bind 127.0.0.1:10819 --protocol masque --ip v4 --peer 162.159.198.2:1701 --upstream socks5://127.0.0.1:10822 --masque-sni speedtest.org --quick-reconnect --log-level info",
+    "dns": {
+      "queryStrategy": "UseIPv4",
+      "servers": [
+        {
+          "address": "https://cloudflare-dns.com/dns-query"
+        },
+        {
+          "address": "https://dns.google/dns-query"
+        }
+      ],
+      "tag": "vh-dns"
     },
     "inbounds": [
       {
-        "protocol": "socks",
         "listen": "127.0.0.1",
         "port": 10808,
-        "tag": "socks",
+        "protocol": "socks",
         "settings": {
           "auth": "noauth",
-          "udp": true,
-          "ip": "127.0.0.1"
-        }
+          "ip": "127.0.0.1",
+          "udp": true
+        },
+        "tag": "socks"
       },
       {
-        "protocol": "socks",
         "listen": "127.0.0.1",
         "port": 10822,
-        "tag": "uplink",
+        "protocol": "socks",
         "settings": {
           "auth": "noauth",
-          "udp": true,
-          "ip": "127.0.0.1"
-        }
+          "ip": "127.0.0.1",
+          "udp": true
+        },
+        "tag": "uplink"
       }
     ],
+    "log": {
+      "loglevel": "warning"
+    },
+    "remarks": "🇳🇱 Netherlands 7",
     "routing": {
       "domainStrategy": "AsIs",
       "rules": [
         {
-          "type": "field",
+          "inboundTag": [
+            "vh-dns"
+          ],
+          "outboundTag": "proxy",
+          "type": "field"
+        },
+        {
           "inboundTag": [
             "uplink"
           ],
@@ -435,128 +454,148 @@
             "fc00::/7",
             "fe80::/10"
           ],
-          "outboundTag": "deny"
+          "outboundTag": "deny",
+          "type": "field"
         },
         {
-          "type": "field",
           "inboundTag": [
             "uplink"
           ],
-          "network": "udp",
           "ip": [
             "162.159.198.2/32"
           ],
+          "network": "udp",
+          "outboundTag": "bridge",
           "port": "1701",
-          "outboundTag": "bridge"
+          "type": "field"
         },
         {
-          "type": "field",
           "inboundTag": [
             "uplink"
           ],
           "network": "tcp",
+          "outboundTag": "bridge",
           "port": "443",
-          "outboundTag": "bridge"
+          "type": "field"
         },
         {
-          "type": "field",
           "inboundTag": [
             "uplink"
           ],
-          "outboundTag": "deny"
+          "outboundTag": "deny",
+          "type": "field"
         },
         {
-          "type": "field",
           "inboundTag": [
             "socks"
           ],
-          "outboundTag": "proxy"
+          "outboundTag": "proxy",
+          "type": "field"
         }
       ]
     },
-    "aetherCommand": "aether --bind 127.0.0.1:10819 --protocol masque --ip v4 --peer 162.159.198.2:1701 --upstream socks5://127.0.0.1:10822 --masque-sni speedtest.org --quick-reconnect --log-level info",
     "outbounds": [
       {
-        "protocol": "shadowsocks",
-        "tag": "proxy",
+        "protocol": "vless",
         "settings": {
-          "servers": [
-            {
-              "address": "153.70.230.248",
-              "port": 24443,
-              "method": "chacha20-ietf-poly1305",
-              "password": "sAT2rPmleqwibv4I5Jj744VRbXAhoCB5"
-            }
-          ]
+          "address": "153.70.230.248",
+          "encryption": "mlkem768x25519plus.native.1rtt.IZ2y_N4ECxrC8M8Ddrk6dB2bDg_Xxfssw3NGCSrWZxc",
+          "id": "497289e4-4eb1-4f33-957f-fce689f35fcf",
+          "multiplex": {
+            "maxInnerConns": 4,
+            "maxReuseTimes": 256,
+            "xudpProxyUDP443": "reject"
+          },
+          "port": 24445
         },
         "streamSettings": {
+          "network": "ws",
           "security": "none",
-          "network": "tcp",
           "sockopt": {
             "dialerProxy": "warp",
             "domainStrategy": "ForceIPv4",
             "tcpKeepAliveIdle": 30,
             "tcpKeepAliveInterval": 15
+          },
+          "wsSettings": {
+            "path": "/stream"
           }
         },
-        "mux": {
-          "enabled": false
-        }
+        "tag": "proxy"
       },
       {
         "protocol": "freedom",
-        "tag": "bridge",
         "settings": {
           "noises": [
             {
-              "type": "hex",
+              "delay": "25-35",
               "packet": "000100002112a442d6d189889cb14e087c3bf480",
-              "delay": "25-35"
+              "type": "hex"
             }
           ]
-        }
+        },
+        "tag": "bridge"
       },
       {
-        "tag": "deny",
         "protocol": "blackhole",
-        "settings": {}
+        "settings": {},
+        "tag": "deny"
       }
     ]
   },
   {
-    "remarks": "🇳🇱 Netherlands 8",
-    "log": {
-      "loglevel": "warning"
+    "aetherCommand": "aether --bind 127.0.0.1:10819 --protocol masque --ip v4 --peer 162.159.198.2:1701 --upstream socks5://127.0.0.1:10822 --masque-sni speedtest.org --quick-reconnect --log-level info",
+    "dns": {
+      "queryStrategy": "UseIPv4",
+      "servers": [
+        {
+          "address": "https://cloudflare-dns.com/dns-query"
+        },
+        {
+          "address": "https://dns.google/dns-query"
+        }
+      ],
+      "tag": "vh-dns"
     },
     "inbounds": [
       {
-        "protocol": "socks",
         "listen": "127.0.0.1",
         "port": 10808,
-        "tag": "socks",
+        "protocol": "socks",
         "settings": {
           "auth": "noauth",
-          "udp": true,
-          "ip": "127.0.0.1"
-        }
+          "ip": "127.0.0.1",
+          "udp": true
+        },
+        "tag": "socks"
       },
       {
-        "protocol": "socks",
         "listen": "127.0.0.1",
         "port": 10822,
-        "tag": "uplink",
+        "protocol": "socks",
         "settings": {
           "auth": "noauth",
-          "udp": true,
-          "ip": "127.0.0.1"
-        }
+          "ip": "127.0.0.1",
+          "udp": true
+        },
+        "tag": "uplink"
       }
     ],
+    "log": {
+      "loglevel": "warning"
+    },
+    "remarks": "🇳🇱 Netherlands 8",
     "routing": {
       "domainStrategy": "AsIs",
       "rules": [
         {
-          "type": "field",
+          "inboundTag": [
+            "vh-dns"
+          ],
+          "outboundTag": "proxy",
+          "type": "field"
+        },
+        {
           "inboundTag": [
             "uplink"
           ],
@@ -571,76 +610,72 @@
             "fc00::/7",
             "fe80::/10"
           ],
-          "outboundTag": "deny"
+          "outboundTag": "deny",
+          "type": "field"
         },
         {
-          "type": "field",
           "inboundTag": [
             "uplink"
           ],
-          "network": "udp",
           "ip": [
             "162.159.198.2/32"
           ],
+          "network": "udp",
+          "outboundTag": "bridge",
           "port": "1701",
-          "outboundTag": "bridge"
+          "type": "field"
         },
         {
-          "type": "field",
           "inboundTag": [
             "uplink"
           ],
           "network": "tcp",
+          "outboundTag": "bridge",
           "port": "443",
-          "outboundTag": "bridge"
+          "type": "field"
         },
         {
-          "type": "field",
           "inboundTag": [
             "uplink"
           ],
-          "outboundTag": "deny"
+          "outboundTag": "deny",
+          "type": "field"
         },
         {
-          "type": "field",
           "inboundTag": [
             "socks"
           ],
-          "outboundTag": "proxy"
+          "outboundTag": "proxy",
+          "type": "field"
         }
       ]
     },
-    "aetherCommand": "aether --bind 127.0.0.1:10819 --protocol masque --ip v4 --peer 162.159.198.2:1701 --upstream socks5://127.0.0.1:10822 --masque-sni speedtest.org --quick-reconnect --log-level info",
     "outbounds": [
       {
-        "tag": "proxy",
         "protocol": "socks",
         "settings": {
-          "servers": [
-            {
-              "address": "127.0.0.1",
-              "port": 10819
-            }
-          ]
-        }
+          "address": "127.0.0.1",
+          "port": 10819
+        },
+        "tag": "proxy"
       },
       {
         "protocol": "freedom",
-        "tag": "bridge",
         "settings": {
           "noises": [
             {
-              "type": "hex",
+              "delay": "25-35",
               "packet": "000100002112a442d6d189889cb14e087c3bf480",
-              "delay": "25-35"
+              "type": "hex"
             }
           ]
-        }
+        },
+        "tag": "bridge"
       },
       {
-        "tag": "deny",
         "protocol": "blackhole",
-        "settings": {}
+        "settings": {},
+        "tag": "deny"
       }
     ]
   },
